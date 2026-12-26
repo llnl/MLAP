@@ -51,6 +51,14 @@ pip install -r requirements-docs.txt
 mkdocs serve
 ```
 
+# Citing MLAP
+
+> Jha, P. K. (2024). *Machine Learning Automation Pipeline* [Computer software].
+> https://doi.org/10.11578/dc.20250630.1
+
+The DOI is registered with the Department of Energy's Office of Scientific and
+Technical Information, as [OSTI record 157408](https://www.osti.gov/biblio/code-157408).
+
 # Sponsorship
 This work was performed under the auspices of the U.S. Department of Energy by Lawrence Livermore National Laboratory under Contract `DE-AC52-07NA27344` and was supported by the LLNL-LDRD Program under Project No. `22-SI-008.`
 
@@ -85,5 +93,6 @@ Laboratory (LLNL)**.
 | **Development mirror** | **[Live and up-to-date]** https://pkjha-aero.github.io/Wildfire_ML/ |
 | **Release ID** | LLNL-CODE-2001016 |
 | **Release title** | Machine Learning Automation Pipeline (MLAP), v 1.0 |
+| **DOI** | [10.11578/dc.20250630.1](https://doi.org/10.11578/dc.20250630.1) ([OSTI record](https://www.osti.gov/biblio/code-157408)) |
 | **License** | MIT |
 | **Contact** | pankaj.psu@gmail.com (primary), jha3@llnl.gov |

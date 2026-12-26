@@ -51,7 +51,7 @@ a colour or contrast is involved, compute the ratio; when a numerical claim is
 involved, measure it with the pipeline's own coefficients and dtypes.
 
 Keep implementation-quality material off the published site. It is the author's
-to publish, lives in the gitignored `IMPROVEMENT_SCOPE.md`, and the score card
+to publish, lives in the gitignored `improvements.MD`, and the score card
 is scoped to automation design.
 
 ## 3. Branch and commit

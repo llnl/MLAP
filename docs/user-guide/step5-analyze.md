@@ -79,6 +79,23 @@ structure.
 
 ## Example output
 
+!!! warning "The values on these maps are too high"
+    They show what Step 5 produces and should not be used as fuel moisture
+    estimates. Step 5 scales the weather with the mean and spread of the hour
+    being predicted, where it should use those of the training data. A very dry
+    hour then looks like an average one to the model and is predicted as average.
+
+    The California map below averages about 0.16. The ground truth plotted for the
+    same hour in the [results archive](../science/overview.md#results-archive)
+    averages about 0.07.
+
+    The [test on public data](../science/data-sampling.md#a-test-on-unseen-periods)
+    shows the same fault. For 2020-09-04_00, where the true average was 0.051, a
+    Random Forest predicted 0.126. With the training scaling it predicted 0.053.
+
+    The model comparisons from Steps 3 and 4 are not affected, because they use
+    one scaling for training and test data.
+
 ![10-hr FM prediction for California](../assets/fig-fm-map-california.png)
 
 /// caption

@@ -92,6 +92,10 @@ A fuel map obtained from a trained ML model at a prescribed time over a
 prescribed region.
 ///
 
+!!! warning "The values on this map are too high"
+    It shows what a fuel map looks like and is not an estimate to use.
+    [Step 5](user-guide/step5-analyze.md#example-output) explains why.
+
 Predictions are not limited to the training domain. A trained model can be
 applied to weather data outside the temporal and spatial range it was trained on
 — including forecasts and other climate scenarios — provided the required
@@ -145,8 +149,25 @@ Laboratory (LLNL)**.
 | **Development mirror** | **[Live and up-to-date]** <https://pkjha-aero.github.io/Wildfire_ML/> |
 | **Release ID** | LLNL-CODE-2001016 |
 | **Release title** | Machine Learning Automation Pipeline (MLAP), v 1.0 |
+| **DOI** | [10.11578/dc.20250630.1](https://doi.org/10.11578/dc.20250630.1) ([OSTI record](https://www.osti.gov/biblio/code-157408)) |
 | **License** | MIT |
 | **Contact** | pankaj.psu@gmail.com (primary), jha3@llnl.gov |
+
+### Citing MLAP
+
+Jha, P. K. (2024). *Machine Learning Automation Pipeline* [Computer software].
+<https://doi.org/10.11578/dc.20250630.1>
+
+```bibtex
+@misc{jha2024mlap,
+  author       = {Jha, Pankaj K.},
+  title        = {Machine Learning Automation Pipeline},
+  year         = {2024},
+  howpublished = {Computer software, LLNL-CODE-2001016},
+  doi          = {10.11578/dc.20250630.1},
+  url          = {https://www.osti.gov/biblio/code-157408}
+}
+```
 
 !!! note "Two documentation URLs"
     **`software.llnl.gov/MLAP`** is the canonical home. LLNL serves its GitHub

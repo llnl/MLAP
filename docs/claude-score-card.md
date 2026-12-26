@@ -146,9 +146,9 @@ It did. Five results are worth recording.
   cause had to be traced through the commit history. A code-version stamp would
   have made it self-evident.
 
-- **The output supported analysis it was never designed for.** Diagnosing why
-  the MLP underperforms Random Forest required train-versus-test R², loss
-  magnitude against the stopping tolerance, and confirmation across thirty-odd
+- **The output supported analysis it was never designed for.** Showing that the
+  MLP falls short of Random Forest because it underfits, and not because it
+  overfits, required train-versus-test R² and confirmation across more than twenty
   configurations. No study was set up to answer that. All of it was already
   there: Step 3 records the full regression metric set — seven metrics on train,
   test, best-95% and best-90% — for every trained model, with no configuration

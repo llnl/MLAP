@@ -7,7 +7,8 @@ history parameters, ML hyperparameters, and the choice of physical quantities.
 ## How to read these results
 
 Every number here comes from the metric CSVs written by
-[Step 4](../user-guide/step4-evaluate.md). Unless stated otherwise:
+[Step 4](../user-guide/step4-evaluate.md), apart from two small tests on public
+data that are marked as such. Unless stated otherwise:
 
 - The metric is **R² on the best 95% of test data** (`r2_score`, `test_p95`),
   which suppresses the handful of outliers that would otherwise dominate the
@@ -35,7 +36,7 @@ published alongside the code.
 | `WildfireDataDefn.xlsx` | **Experiment registry** — tabs for datasets, labels and training configurations, recording which features every run used. Determines collection membership. The `DataSet` tab also records [extraction time and memory](../user-guide/step1-extract.md#time-and-memory) |
 | `InputJson/Extract/` | Step 1 configurations for the archived datasets |
 | `Output/Step2_PrepData/` | Label distributions from data preparation |
-| `Output/Step3_Train/` | Per-model scatter plots and the full metric CSV for every trained model |
+| `Output/Step3_Train/` | Scatter plots and the full metric CSV for each trained model. Two groups are missing: all models on datasets 94–96, and the MLP models on datasets 79–81. Their numbers are in `Output/Step4_Eval/` |
 | `Output/Step4_Eval/` | 27 evaluation collections — heatmaps, bar plots and **757 metric CSVs**. Every number on these pages comes from here |
 | `Output/Step5_Analyze/` | Fuel maps for California and sub-regions |
 | `Trends/` | Fuel moisture trend plots, 2015–2099 |
@@ -76,7 +77,10 @@ remaining three — `eval_000_test`, `eval_001_many_cases` and
 at once, superseded by the focused collections above and not cited.
 
 !!! info "Basis for these results"
-    Everything here is derived from the results archive and the source code.
+    Everything here is derived from the results archive and the source code,
+    apart from the two small tests on public data in
+    [Data Sampling](data-sampling.md#a-test-on-unseen-periods) and
+    [Multi-layer Perceptron](mlp.md#why-the-mlp-underperforms-random-forest).
     Draft papers covering this work are in progress and unpublished; nothing on
     these pages depends on them, and no claim here should be read as a published
     finding.
@@ -103,14 +107,15 @@ unestablished rather than as a finding.
 ## Headline findings
 
 - **Random Forest substantially outperforms the MLP as configured** on identical
-  datasets — R² around 0.89 against 0.79. The MLP appears to be stopping training
-  prematurely, so this is not yet a fair comparison between the two methods. See
+  datasets — R² around 0.89 against 0.79. The MLP underfits for a reason not yet
+  found, so this compares two configurations rather than the two methods. See
   [Multi-layer Perceptron](mlp.md#why-the-mlp-underperforms-random-forest).
 - **Most hyperparameters barely matter.** Two exceptions dominate everything
   else: Random Forest `bootstrap` and MLP `solver`.
-- **Spatial and temporal sampling behave differently.** More grid points improves
-  accuracy; more reference times does not. See
-  [Data Sampling](data-sampling.md).
+- **Spatial and temporal sampling behave differently.** On a random test split,
+  more grid points improves accuracy and more reference times does not. A small
+  test on periods kept out of training gave the opposite result, so the question is
+  open. See [Data Sampling](data-sampling.md#a-test-on-unseen-periods).
 - **Shortwave downward flux matters far more than precipitation**, and vapor
   pressure deficit does not substitute for temperature and humidity without loss.
   See [Physical Quantities](physical-quantities.md).
@@ -141,5 +146,5 @@ climate scenarios.
 
 The two cross-application studies are the most consequential, since the case for
 MLAP as a cheap surrogate rests on trained models generalizing beyond the
-conditions they were fitted to. That claim is currently argued from design rather
-than measured.
+conditions they were fitted to. That claim is currently argued from design, with
+only one [small test](data-sampling.md#a-test-on-unseen-periods) behind it.
