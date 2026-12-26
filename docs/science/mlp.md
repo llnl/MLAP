@@ -63,10 +63,8 @@ On identical data, with both models at their defaults:
 
 That gap of more than 10 percentage points is larger than any MLP hyperparameter
 effect measured below, with the single exception of choosing a broken solver.
-Its likely cause is examined in
 [Why the MLP underperforms Random Forest](#why-the-mlp-underperforms-random-forest)
-— and it appears to be a fixable configuration problem rather than a property of
-the model.
+examines it. The network underfits, but the reason has not been found.
 
 !!! warning "Reading the plots below"
     The bar charts use an automatically scaled y-axis that does not start at
@@ -303,44 +301,52 @@ never seen. It is not overfitting; it is **underfitting badly** — it never fit
 the training set in the first place. Random Forest, by contrast, fits training
 data almost perfectly and still generalises better despite a large gap.
 
-This pattern holds across every configuration tested. Training R² on dataset 79
-spans just **0.676 to 0.690** across all eight studies and roughly thirty
-configurations — including the largest `[25, 25, 25]` network. Nothing that was
-varied moved the training fit.
+This pattern holds across every configuration trained with `adam`. Training R² on
+dataset 79 spans just **0.676 to 0.701** over 21 configurations, including the
+largest `[25, 25, 25]` network. Larger networks gain about 0.02, and nothing else
+that was varied moved the training fit. The other two solvers fit the training
+data worse still, at 0.55 and 0.52.
 
-#### The likely cause: the convergence tolerance
+#### Does the stopping rule explain it?
 
-`tol` is set to **1e-3**. The MLP's converged training MSE is **0.0014**.
+`tol` is set to **1e-3**, and the MLP's final training MSE is **0.0014**.
+scikit-learn stops training when the loss fails to improve by more than `tol` for
+ten iterations in a row. With a tolerance close to the size of the loss itself,
+that happens early. It is why fifty iterations match five hundred.
 
-scikit-learn stops training when the loss fails to improve by more than `tol`
-for ten consecutive iterations. Here the tolerance is **roughly 70% of the
-entire final loss** — an improvement that large is impossible after the first
-few iterations, so the stopping criterion fires almost immediately.
+This page used to give the stopping rule as the likely cause of the underfitting. A
+small test on public data in December 2026 suggests that it is not, at this size.
+It trained the `[15, 15]` baseline three times on each of several datasets, using
+the same data as the
+[test on unseen periods](data-sampling.md#a-test-on-unseen-periods):
 
-Three observations corroborate this:
+| Training rows | R² with `tol` at 1e-3 | R² with `tol` at 1e-6 |
+|---|---|---|
+| 23,000 | 0.48 to 0.68 | 0.82 |
+| 58,000 | 0.75 to 0.78 | 0.83 |
+| 116,000 | 0.78 to 0.79 | — |
+| 58,000, each repeated ten times | 0.82 to 0.83 | — |
 
-- **`max_iter` is flat.** Fifty iterations matches five hundred, so the
-  iteration cap is never reached.
-- **Bigger networks barely help.** Training R² moves only 0.676 → 0.701 from
-  `[10, 10]` to `[25, 25, 25]`. Added capacity goes unused because training
-  halts before it can be exploited.
-- **Smaller initial learning rates hurt.** With a premature stop, slower
-  progress per step means less progress overall.
+With `tol` at 1e-3, training ended after 13 to 17 iterations in every case. One
+iteration is a pass over all the training rows, so a larger dataset gets more
+training from the same number of iterations. With few rows the rule stops the
+network much too early. With 578,000 rows per iteration, as in the last line, it
+cost almost nothing, and the studies on this page trained on 800,000 to 1.6 million
+rows.
 
-The configured value is also **ten times looser than scikit-learn's default**
-of 1e-4, which would itself be marginal at this loss scale.
+**The stopping rule is therefore probably not the main reason for the gap, and what
+is remains open.** The public data differs from the data used here, so this is an
+indication and not proof.
 
 !!! warning "These eight studies are provisional"
-    Every MLP result on this page was produced under the same stopping
-    criterion. If the tolerance is indeed halting training early, then all eight
-    studies measured variation around a premature stopping point rather than the
-    effect of the parameters themselves. **The comparison against Random Forest
-    is not yet a fair one**, and the MLP conclusions should be treated as
-    provisional until the runs are repeated.
+    Until the cause of the underfitting is known, treat the MLP results on this
+    page as provisional, and the comparison with Random Forest as one between
+    these two configurations rather than between the two methods.
 
 #### Contributing factors
 
-Two further points are worth noting, though neither explains a gap this large:
+Two further points are worth noting, though neither is known to explain a gap this
+large:
 
 **Tree ensembles suit this problem.** The features are 8 history times × 5
 quantities, so they are strongly autocorrelated — consecutive history steps carry
@@ -358,10 +364,10 @@ The MLP is not yet a fair comparison. In rough order of expected value:
 
 | Study | Rationale |
 |---|---|
-| **Rerun with `tol` at 1e-6 or 0** | The single highest-value change. If premature stopping is the bottleneck, this alone may close much of the gap, and it costs one parameter change. |
+| **Rerun the baseline with `tol` at 1e-6** | Settles whether the stopping rule matters at this size, for the cost of one parameter change. |
 | Use `early_stopping` with `validation_fraction` | Stops on validation score rather than a loss-improvement threshold, removing the dependence on an absolute tolerance calibrated to the label scale. |
-| Repeat all eight studies afterwards | Their conclusions were drawn under the suspect criterion and need revisiting once training converges properly. |
-| Extend the architecture search | `[25, 25, 25]` was the best and largest tested, and the trend had not flattened. Worth pushing further, but only after training actually converges. |
+| Repeat all eight studies afterwards | Their conclusions depend on whatever is holding the network back, so revisit them once that is known. |
+| Extend the architecture search | `[25, 25, 25]` was the best and largest tested, and the trend had not flattened. On the public data, a `[256, 256, 128]` network raised R² from 0.82 to 0.86. |
 | Vary `scaler_type` jointly with MLP parameters | Scaling is irrelevant for Random Forest but not for an MLP, and the interaction is currently unmeasured. |
 | Revisit `lbfgs` with an adequate `max_iter` | Its collapse as data grows is consistent with non-convergence rather than unsuitability. Either confirm or rule that out. |
 
@@ -375,6 +381,6 @@ problem.
 |---|---|
 | `solver` | `adam` — the only choice that works as configured |
 | `hidden_layer_sizes` | Larger helps; `[25, 25, 25]` was best tested |
-| `tol` | **Reduce it.** At 1e-3 it appears to stop training prematurely |
-| Everything else | No reliable effect measured — though that may be a consequence of the stopping problem rather than a property of the parameters |
+| `tol` | **Reduce it for small datasets.** At 1e-3, training on tens of thousands of rows ends much too early. At the size of these studies it probably matters little |
+| Everything else | No reliable effect measured, though that may change once the cause of the underfitting is known |
 

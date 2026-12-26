@@ -7,8 +7,8 @@ history parameters, ML hyperparameters, and the choice of physical quantities.
 ## How to read these results
 
 Every number here comes from the metric CSVs written by
-[Step 4](../user-guide/step4-evaluate.md), apart from a small test on public data
-that is marked as such. Unless stated otherwise:
+[Step 4](../user-guide/step4-evaluate.md), apart from two small tests on public
+data that are marked as such. Unless stated otherwise:
 
 - The metric is **R² on the best 95% of test data** (`r2_score`, `test_p95`),
   which suppresses the handful of outliers that would otherwise dominate the
@@ -78,8 +78,9 @@ at once, superseded by the focused collections above and not cited.
 
 !!! info "Basis for these results"
     Everything here is derived from the results archive and the source code,
-    apart from the small test on public data in
-    [Data Sampling](data-sampling.md#a-test-on-unseen-periods).
+    apart from the two small tests on public data in
+    [Data Sampling](data-sampling.md#a-test-on-unseen-periods) and
+    [Multi-layer Perceptron](mlp.md#why-the-mlp-underperforms-random-forest).
     Draft papers covering this work are in progress and unpublished; nothing on
     these pages depends on them, and no claim here should be read as a published
     finding.
@@ -106,8 +107,8 @@ unestablished rather than as a finding.
 ## Headline findings
 
 - **Random Forest substantially outperforms the MLP as configured** on identical
-  datasets — R² around 0.89 against 0.79. The MLP appears to be stopping training
-  prematurely, so this is not yet a fair comparison between the two methods. See
+  datasets — R² around 0.89 against 0.79. The MLP underfits for a reason not yet
+  found, so this compares two configurations rather than the two methods. See
   [Multi-layer Perceptron](mlp.md#why-the-mlp-underperforms-random-forest).
 - **Most hyperparameters barely matter.** Two exceptions dominate everything
   else: Random Forest `bootstrap` and MLP `solver`.

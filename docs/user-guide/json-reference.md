@@ -269,12 +269,13 @@ repository ships, not recommendations — see
 | `n_iter_no_change` | `10` | Iterations without improvement before stopping |
 | `max_fun` | `15000` | Maximum loss-function calls for `lbfgs` |
 
-!!! warning "`tol` is too loose at this label scale"
+!!! warning "The shipped `tol` stops training too early on small datasets"
     Training stops when the loss fails to improve by more than `tol` for
-    `n_iter_no_change` consecutive iterations. The shipped value of `1e-3` is
-    close to the converged training MSE of about `0.0014`, so the criterion fires
-    almost immediately and the network underfits. It is also ten times looser
-    than scikit-learn's own default of `1e-4`. See
+    `n_iter_no_change` iterations in a row. The shipped value of `1e-3` is close
+    to the size of the loss itself, so this happens after about 15 iterations
+    whatever the size of the dataset. With tens of thousands of training rows that
+    is far too few, and a value such as `1e-6` scores much higher. With several
+    hundred thousand rows it made almost no difference in a test. See
     [Why the MLP underperforms Random Forest](../science/mlp.md#why-the-mlp-underperforms-random-forest).
 
 **`json_train_model_SVM.json`** — `SVR` / `SVC`:
