@@ -17,12 +17,37 @@ Line numbers refer to the `development` branch.
 | **`int16` for computed class labels** | Class indices need one byte of range | same file — 266, 286 |
 | **Temporal downsampling** — `percent_files_to_use` | Read a fraction of available time steps | [`Extract_DFM_Data.py`](https://github.com/LLNL/MLAP/blob/development/MachineLearningAutomationPipleline/Step1_ExtractData/Extract_DFM_Data.py) — 69, 171 |
 | **Spatial downsampling** — `percent_grid_points_to_use` | Sample a fraction of grid points | same file — 70, 291 |
+| **Reading only sampled points** — `read_data_at_sampled_times_and_grids` | Keep the sampled grid points, not whole files, in memory | [`Extract_DFM_Data_Helper.py`](https://github.com/LLNL/MLAP/blob/development/MachineLearningAutomationPipleline/Step1_ExtractData/Extract_DFM_Data_Helper.py) — 1112 |
+| **Arrays instead of dictionaries** for each point read | Remove per-value dictionary overhead | same file — 1081; selected in `Extract_DFM_Data.py` — 330 |
 | **Row pruning** — `prune_data` | Drop rows outside a useful range before training | [`Prepare_TrainTest_Data.py`](https://github.com/LLNL/MLAP/blob/development/MachineLearningAutomationPipleline/Step2_PrepareData/Prepare_TrainTest_Data.py) — 167 |
 | **Pickle checkpointing between stages** | Each step persists its output so the next never recomputes it | same file — 156, 290 |
 
 The two downsampling controls are the ones with a documented effect on
 accuracy — see [Data Sampling](../science/data-sampling.md). The rest are
 invisible in the configuration.
+
+## Memory: what the read strategy saves
+
+The dataset registry records the same extraction under three versions of the
+reading code: 250 reference times, 2,000 grid points and an 8-hour history sampled
+every 2 hours. These figures cover the reading phase only.
+
+| Version | Memory | Time |
+|---|---|---|
+| Hold every file in memory (September 2023) | 31.76 GB | 19 min |
+| Keep sampled points, as dictionaries (January 2024) | 1.71 GB | 1 h 18 min |
+| Keep sampled points, as arrays (January 2024, current) | 0.65 GB | 1 h 19 min |
+
+Keeping only the sampled points cut memory about 19-fold and made reading about
+four times slower. Switching from dictionaries to arrays then cut memory by a
+further 62% at almost no cost in time.
+
+The trade is what makes large datasets possible. The first version needed about
+26 MB for every file it held, so the 18,000 files of dataset 42 would have needed
+roughly 460 GB. That extraction finished at 29.0 GB.
+
+[Time and memory](../user-guide/step1-extract.md#time-and-memory) covers the cost
+of the current version.
 
 ## Precision: what `float16` costs
 
