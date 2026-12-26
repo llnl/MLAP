@@ -146,14 +146,19 @@ in `T2` that VPD does not capture is more valuable than the equivalent in `RH`.
 
 | Option | R² (dataset 42) | QoIs | Features at baseline history |
 |---|---|---|---|
-| `T2, RH` | 0.9005 | 6 | 49 |
-| `T2, VPD` | 0.8953 | 6 | 49 |
-| `VPD` alone | 0.8842 | 5 | 41 |
+| `T2, RH` | 0.9005 | 5 | 41 |
+| `T2, VPD` | 0.8953 | 5 | 41 |
+| `VPD` alone | 0.8842 | 4 | 33 |
 
-Replacing `T2, RH` with `VPD` alone saves 8 features — about 16% — for 1.6
-percentage points of R². Whether that trade is worth taking depends on the
-application, but the motivating hope that VPD would be a *free* consolidation is
-not supported by these runs.
+"QoIs" counts the time-varying quantities only, each of which gives 8 features at
+these history settings. Elevation is fixed in time and adds one more.
+
+Replacing `T2, RH` with `VPD` alone saves 8 features — about 20% — for 1.6
+percentage points of R². The saving applies to training only, not to
+[extraction time or memory](../user-guide/step1-extract.md#time-and-memory): VPD is
+computed from `T2` and `RH` in Step 2, so both must still be extracted. Whether that
+trade is worth taking depends on the application, but the motivating hope that VPD
+would be a *free* consolidation is not supported by these runs.
 
 ## Summary
 

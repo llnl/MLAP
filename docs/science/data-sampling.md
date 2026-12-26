@@ -96,6 +96,26 @@ test would hold the test set fixed while varying only the training sample.
     reports an identical R² of 0.8906 in each, confirming the two collections are
     measuring the same thing.
 
+## What each axis costs
+
+Extraction time and memory for the same seven datasets, from the dataset registry:
+
+| Dataset | Reference times | Grid points | Extraction time | Memory | R² (test p95) |
+|---|---|---|---|---|---|
+| 39 | 2,000 | 1,000 | 11.1 h | 8.8 GB | 0.8549 |
+| 40 | 2,000 | 2,000 | 19.1 h | 16.5 GB | 0.8772 |
+| 41 | 2,000 | 3,000 | 26.6 h | 23.5 GB | 0.8906 |
+| 42 | 2,000 | 4,000 | 34.1 h | 29.0 GB | 0.9005 |
+| 45 | 3,000 | 3,000 | 39.6 h | 35.1 GB | 0.8839 |
+| 49 | 3,999 | 3,000 | 52.6 h | 46.9 GB | 0.8791 |
+| 53 | 4,999 | 3,000 | 65.3 h | 58.6 GB | 0.8744 |
+
+Starting from dataset 41, adding 1,000 grid points (2 million rows) costs 7.5 hours
+and raises R² by 0.0099. Adding 1,000 reference times (3 million rows) costs 13.0
+hours and lowers it by 0.0067.
+See [Time and memory](../user-guide/step1-extract.md#time-and-memory) for what the
+figures measure and how to estimate other datasets.
+
 ## Sampling order
 
 [Step 1](../user-guide/step1-extract.md#spatial-sampling) can sample times first
@@ -109,7 +129,8 @@ in `sample_first` — so its effect remains unquantified.
 ## Practical guidance
 
 - Spend sample budget on **grid points** before reference times. The spatial axis
-  showed clear, continuing returns; the temporal axis did not.
+  showed clear, continuing returns; the temporal axis did not, and costs more per
+  row.
 - Around **6 million rows** (2,000 times × 3,000 points) reaches R² ≈ 0.89, which
   is close to what the largest datasets studied here achieve.
 - Small datasets are not disqualifying. The history studies below use 1 million

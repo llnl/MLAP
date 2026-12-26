@@ -160,6 +160,21 @@ The Slurm header carries LLNL-specific settings that you will need to change:
     also that partition is set twice — `--partition=quartz` and `-p pbatch` — and
     the later flag wins. Set one, not both.
 
+### Choosing a time limit
+
+All three scripts request 24 hours. For extraction that is often too short: 25 of
+the 53 extractions with recorded timings ran longer, the longest for 101.9 hours.
+
+[Estimate the time and memory](step1-extract.md#estimating-a-new-dataset) from the
+dataset definition, then set `-t` in `sbatch_script_extract.sh` with some margin.
+Slurm accepts days, as in `-t 3-00:00:00`, but the partition must allow it.
+
+Extraction writes its dataset only at the end, so a job that hits its limit leaves
+nothing to resume from. If a dataset will not fit in the longest job allowed,
+reduce the number of reference times or grid points.
+
+The archive does not record timings for preparation or training.
+
 ## Environment activation
 
 The scripts expect to run inside an already-active conda or virtualenv

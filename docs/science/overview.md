@@ -32,7 +32,7 @@ published alongside the code.
 
 | Path | Contents |
 |---|---|
-| `WildfireDataDefn.xlsx` | **Experiment registry** — tabs for datasets, labels and training configurations, recording which features every run used. Determines collection membership |
+| `WildfireDataDefn.xlsx` | **Experiment registry** — tabs for datasets, labels and training configurations, recording which features every run used. Determines collection membership. The `DataSet` tab also records [extraction time and memory](../user-guide/step1-extract.md#time-and-memory) |
 | `InputJson/Extract/` | Step 1 configurations for the archived datasets |
 | `Output/Step2_PrepData/` | Label distributions from data preparation |
 | `Output/Step3_Train/` | Per-model scatter plots and the full metric CSV for every trained model |
