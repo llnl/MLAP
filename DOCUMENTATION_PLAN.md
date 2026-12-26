@@ -207,7 +207,7 @@ are not in this repository. Three results affect these pages:
    and 7.3, but current `kaleido` needs Chrome or Chromium. Once items 7 and 8 are
    fixed, the version limits and warnings on the Installation page can go.
 
-Items 3–6 and the wider engineering gaps are covered in `IMPROVEMENT_SCOPE.md`
+Items 3–6 and the wider engineering gaps are covered in `improvements.MD`
 (gitignored).
 
 ## 7. Open questions
