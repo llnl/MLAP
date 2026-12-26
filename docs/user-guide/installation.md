@@ -7,10 +7,31 @@ MLAP is pure Python and relies on the scientific Python stack:
 | Package | Used for |
 |---|---|
 | `numpy` | Array handling throughout |
-| `pandas` | Extracted and prepared data are pandas DataFrames |
+| `pandas` (version 2) | Extracted and prepared data are pandas DataFrames |
 | `scikit-learn` | All ML models, scalers, and metrics |
 | `matplotlib` | Plots at every step |
-| `netCDF4` | Reading raw reanalysis files |
+| `xarray` | Opening the raw reanalysis files |
+| `netCDF4` | Lets `xarray` read those files |
+| `psutil` | Reporting memory use |
+| `plotly` (below 7) | Step 4 heatmaps; loaded by Steps 3–5 |
+| `kaleido` | Loaded with `plotly` by Steps 3–5 |
+
+Install them with:
+
+```bash
+pip install numpy "pandas<3" scikit-learn matplotlib xarray netCDF4 psutil "plotly<7" kaleido
+```
+
+!!! warning "Newer versions do not work yet"
+    With pandas 3, Step 1 saves its output without error, but Step 2 cannot read
+    it. With plotly 7, Steps 3, 4 and 5 stop as they start.
+
+!!! warning "Step 4 heatmaps need `orca`"
+    This is a separate plotly program that is no longer maintained. It also needs
+    the `requests` package, and its path is set on line 17 of
+    `Step3_TrainModel/TrainModel_Helper.py`, so change that to your own copy.
+    Without it, Step 4 stops at the first heatmap and leaves the remaining metrics
+    unprocessed.
 
 ## Getting the code
 
