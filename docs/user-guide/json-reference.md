@@ -36,7 +36,7 @@ count is \(n_{history} \times n_{QoIs} + 1\) (the \(+1\) being elevation).
 
 | Key | Type | Options | Description |
 |---|---|---|---|
-| `sample_first` | string | `"time"`, `"space"` | Whether times or grid points are sampled first |
+| `sample_first` | string | `"time"` | Draws times first, then grid points for each. `"space"` is accepted but not implemented, and saves no dataset |
 | `time` | string | `"random"`, `"uniform"` | Temporal sampling strategy |
 | `space` | string | `"random"`, `"uniform"` | Spatial sampling strategy |
 

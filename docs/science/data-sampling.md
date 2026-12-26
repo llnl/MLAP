@@ -153,13 +153,13 @@ figures measure and how to estimate other datasets.
 
 ## Sampling order
 
-[Step 1](../user-guide/step1-extract.md#spatial-sampling) can sample times first
-and then grid points for each time (`"sample_first": "time"`), or the reverse.
-The spatial-size study above used spatial-first sampling; the history studies
-used temporal-first.
+[Step 1](../user-guide/step1-extract.md#spatial-sampling) samples times first and
+then grid points for each time (`"sample_first": "time"`). The reverse order,
+`"space"`, is accepted as a setting but was never written in this repository.
 
-No collection in the archive isolates this — no pair of datasets differs *only*
-in `sample_first` — so its effect remains unquantified.
+The archived configurations do not record the order, because the option was added
+in May 2024, after they were written. No study here compares the two, so the effect
+of sampling order has not been measured.
 
 ## Practical guidance
 

@@ -42,10 +42,9 @@ Grid points are re-drawn independently for each reference time, which helps keep
 the resulting dataset unbiased.
 
 !!! note "Sampling order"
-    `sampling_type.sample_first` chooses whether times or grid points are sampled
-    first. With `"time"`, times are drawn and then grid points for each; with
-    `"space"`, the reverse. This affects the statistics of the resulting dataset —
-    see [Data Sampling](../science/data-sampling.md).
+    Set `sampling_type.sample_first` to `"time"`. Times are drawn first, then grid
+    points for each. The other value, `"space"`, is accepted but not implemented:
+    the run reports success and saves no dataset.
 
 **Total rows = number of sampled times × number of sampled grid points.**
 
