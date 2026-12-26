@@ -15,7 +15,7 @@ optimization pages.
 | Build | `.github/workflows/docs.yml`, `mkdocs build --strict` with link validation |
 | Canonical URL | `https://software.llnl.gov/MLAP/` — **not yet live** |
 | Live now | `https://pkjha-aero.github.io/Wildfire_ML/` |
-| Merged so far | PRs #14–#28 and #30–#39 |
+| Merged so far | PRs #14–#28 and #30–#40 |
 
 `llnl.github.io/MLAP` redirects to `software.llnl.gov/MLAP` — LLNL serves its
 GitHub Pages under a custom domain. Enabling Pages on `LLNL/MLAP` needs
@@ -95,7 +95,8 @@ accounted for; the gaps were in the source code and simulation output. Reviewed
 | 7 | Extraction time and memory in `WildfireDataDefn.xlsx` undocumented | **Done** — see below |
 | 8 | Feature counts on the Physical Quantities page | **Done** — see below |
 | 9 | Time and memory for Steps 2 and 3 | **Needs new runs** |
-| 10 | Installation page omits `xarray`, `psutil`, `plotly` and `kaleido` | **To do** |
+| 10 | Installation page omitted `xarray`, `psutil`, `plotly` and `kaleido` | **Done** — now lists them, with the versions that work |
+| 11 | Score card explained the `cols_feature` values of datasets 39–42 wrongly | **Done** — a miscount, fixed in the code in February 2024 |
 
 ### 2. Trends — deferred
 
@@ -176,7 +177,16 @@ to the metrics CSV would let the docs cover training cost, including the
 7. **Step 1 output cannot be read under pandas 3.** `Extract_DFM_Data_Helper.py:1280`
    stores `FM_ts` as an (n, 1) text array. Under pandas 3.1.2 the file saves without
    error, but Step 2 cannot load it. Under 2.3.3 both steps work. Line 1395 already
-   flattens the same array. Until this is fixed, use pandas 2.
+   flattens the same array. Step 4 also fails under pandas 3, because its heatmaps
+   call `applymap`, which pandas 3 removed. Until both are fixed, use pandas 2.
+
+8. **Step 4 heatmaps depend on `orca`, and plotly 7 breaks Steps 3–5.**
+   `TrainModel_Helper.py` sets an `orca` path under the author's LLNL home folder
+   (lines 17–18) and writes heatmaps with `engine="orca"` (line 670). `orca` is no
+   longer maintained and plotly 7 removed support for it, so the module fails on
+   import. Letting `kaleido` write the files worked in a test copy with plotly 6.9
+   and 7.3, but current `kaleido` needs Chrome or Chromium. Once items 7 and 8 are
+   fixed, the version limits and warnings on the Installation page can go.
 
 Items 3–6 and the wider engineering gaps are covered in `IMPROVEMENT_SCOPE.md`
 (gitignored).

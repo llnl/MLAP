@@ -31,6 +31,9 @@ specific problem, and the review is direct evidence that they solve it.
     The assessment was carried out on **18 September 2026** and revised on
     **20 September 2026** after the author responded to each point.
 
+    **Corrected in December 2026.** The explanation given for the `cols_feature`
+    values of datasets 39–42 was wrong and has been replaced. No rating changed.
+
     **What has changed since.** Everything added between the release and the
     assessment was documentation and presentation — the site you are reading,
     its styling and navigation. No scoring here reflects a change to the
@@ -128,14 +131,19 @@ It did. Five results are worth recording.
   dataset across collections, and it is what established that the metric CSVs
   could be trusted.
 
-- **An apparent confound was resolvable.** The `data_defn.csv` files for
-  datasets 39–42 record differing `cols_feature` values, which would ordinarily
-  invalidate a comparison between them. The explanation turned out to be real
-  variation in the source data: some datasets carry `U10` and `V10` as separate
-  components, others carry `UMag10` directly, and the extraction code handles
-  both. The recorded values were correct throughout. The relevant point for
-  provenance is that the archive did **not** preserve which convention each
-  dataset used — that had to come from the author. A code-version stamp would
+- **An apparent confound was resolvable.** The `data_defn.csv` files record 32
+  feature columns for datasets 39 and 40, but 40 for datasets 41 and 42, which
+  would ordinarily invalidate a comparison between them. All four hold the same
+  five quantities at 8 history times, so 40 is correct and 32 is a miscount. In
+  February 2024, Step 1 gained the option to extract `UMag10` directly instead of
+  `U10` and `V10`
+  ([`f1c8a04`](https://github.com/LLNL/MLAP/commit/f1c8a043a8b0703572fc8cde4b2003b92f4c438b)).
+  For about two days it still subtracted one from the number of quantities, as if
+  both components were listed, until
+  [`10c09b7`](https://github.com/LLNL/MLAP/commit/10c09b75c73ea1f9d6d95c442ba573eecc73064e)
+  fixed it. Only this recorded count is affected, not the data or the results. The
+  archive does **not** record which code version produced each dataset, so the
+  cause had to be traced through the commit history. A code-version stamp would
   have made it self-evident.
 
 - **The output supported analysis it was never designed for.** Diagnosing why
@@ -357,9 +365,9 @@ something neutral would be cosmetic but worth doing.
 
 **Code-version provenance is absent.** Results record parameters but not which
 code produced them. Two consequences observed: the `cols_feature` question above
-needed the author to resolve, and the archived Step 1 configurations will not run
-against current code following a deliberate key rename. A commit hash in the
-dataset metadata would close both.
+could only be settled from the commit history, and the archived Step 1
+configurations will not run against current code following a deliberate key rename.
+A commit hash in the dataset metadata would close both.
 
 **Nothing validates configurations before submission.** A typo surfaces as a key
 error hours into a long job — and if it is in a template used to generate
