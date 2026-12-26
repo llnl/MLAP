@@ -36,7 +36,7 @@ published alongside the code.
 | `WildfireDataDefn.xlsx` | **Experiment registry** — tabs for datasets, labels and training configurations, recording which features every run used. Determines collection membership. The `DataSet` tab also records [extraction time and memory](../user-guide/step1-extract.md#time-and-memory) |
 | `InputJson/Extract/` | Step 1 configurations for the archived datasets |
 | `Output/Step2_PrepData/` | Label distributions from data preparation |
-| `Output/Step3_Train/` | Per-model scatter plots and the full metric CSV for every trained model |
+| `Output/Step3_Train/` | Scatter plots and the full metric CSV for each trained model. Two groups are missing: all models on datasets 94–96, and the MLP models on datasets 79–81. Their numbers are in `Output/Step4_Eval/` |
 | `Output/Step4_Eval/` | 27 evaluation collections — heatmaps, bar plots and **757 metric CSVs**. Every number on these pages comes from here |
 | `Output/Step5_Analyze/` | Fuel maps for California and sub-regions |
 | `Trends/` | Fuel moisture trend plots, 2015–2099 |
