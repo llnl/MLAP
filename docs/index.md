@@ -92,6 +92,10 @@ A fuel map obtained from a trained ML model at a prescribed time over a
 prescribed region.
 ///
 
+!!! warning "The values on this map are too high"
+    It shows what a fuel map looks like and is not an estimate to use.
+    [Step 5](user-guide/step5-analyze.md#example-output) explains why.
+
 Predictions are not limited to the training domain. A trained model can be
 applied to weather data outside the temporal and spatial range it was trained on
 — including forecasts and other climate scenarios — provided the required
