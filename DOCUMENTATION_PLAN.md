@@ -1,7 +1,7 @@
 # MLAP Documentation Plan
 
 Working plan for the MLAP documentation. Rewritten 2026-09-20 to record what is
-built and to set out what remains; reviewed 2026-12-25.
+built and to set out what remains; reviewed 2026-12-26.
 
 ## 1. Status
 
@@ -15,7 +15,7 @@ optimization pages.
 | Build | `.github/workflows/docs.yml`, `mkdocs build --strict` with link validation |
 | Canonical URL | `https://software.llnl.gov/MLAP/` — **not yet live** |
 | Live now | `https://pkjha-aero.github.io/Wildfire_ML/` |
-| Merged so far | PRs #14–#28 and #30–#40 |
+| Merged so far | PRs #14–#28 and #30–#41 |
 
 `llnl.github.io/MLAP` redirects to `software.llnl.gov/MLAP` — LLNL serves its
 GitHub Pages under a custom domain. Enabling Pages on `LLNL/MLAP` needs
@@ -97,6 +97,10 @@ accounted for; the gaps were in the source code and simulation output. Reviewed
 | 9 | Time and memory for Steps 2 and 3 | **Needs new runs** |
 | 10 | Installation page omitted `xarray`, `psutil`, `plotly` and `kaleido` | **Done** — now lists them, with the versions that work |
 | 11 | Score card explained the `cols_feature` values of datasets 39–42 wrongly | **Done** — a miscount, fixed in the code in February 2024 |
+| 12 | The software DOI and OSTI record were not mentioned | **Done** — README and home page |
+| 13 | The values on the Step 5 maps are too high | **Warning added** — see below. The maps need to be made again |
+| 14 | The sampling advice rests on a random test split | **Caution added** — see below. Needs a full-size test |
+| 15 | Statements that did not match the code or the archive | **Done** — sampling order, Python version, missing Step 3 files, MLP training R² |
 
 ### 2. Trends — deferred
 
@@ -143,6 +147,21 @@ but none of it is saved to a file and the archive has no logs. Writing these val
 to the metrics CSV would let the docs cover training cost, including the
 `n_estimators` trade-off.
 
+### 13 and 14. What the public data test showed
+
+In December 2026, Steps 1 to 5 were run on public data: the fuel moisture reanalysis
+of Farguell et al. (2024) with NOAA HRRR weather, for 296 hours. The scripts and data
+are not in this repository. Three results affect these pages:
+
+- **Step 5 maps.** Step 5 scales its input with the statistics of the hour being
+  predicted, not those of the training data. For a dry hour with a true average of
+  0.051, a Random Forest predicted 0.126. With the training scaling it predicted 0.053.
+- **Sampling.** On periods kept out of training, more hours helped more than more
+  grid points, which is the reverse of the random split. The pages now say so and call
+  the question open.
+- **MLP.** The stopping rule matters on small datasets and probably not at the size of
+  the MLP studies. See item 2 in the next section.
+
 ## 6. Defects carried forward
 
 1. **Manuscript error — confirmed by the author.** The AI4ES paper states that R²
@@ -151,12 +170,12 @@ to the metrics CSV would let the docs cover training cost, including the
    2,000 → 4,999. The documentation states the correct direction. **The
    manuscript still needs the same fix.**
 
-2. **MLP training appears to stop prematurely.** `tol` is 1e-3 while the converged
-   training MSE is 0.0014, so the stopping threshold is roughly 70% of the entire
-   final loss. Train and test R² are within 0.0025 of each other, which is
-   underfitting rather than overfitting. All eight MLP studies ran under this
-   criterion and are marked provisional. A rerun with `tol` at 1e-6 is the single
-   highest-value follow-up.
+2. **The MLP underfits, and the reason is not known.** Train and test R² are within
+   0.0025 of each other. The stopping rule (`tol` of 1e-3) was thought to be the cause.
+   A test on public data suggests it is not at this size: the rule costs a lot with
+   tens of thousands of training rows and almost nothing with 578,000. All eight MLP
+   studies stay marked as provisional. A rerun of the baseline with `tol` at 1e-6
+   would settle it.
 
 3. **`features_to_read` → `qois_to_read` rename is incomplete.** The code and
    in-repo configs are correct. Remaining: EMS Appendix A.1 still shows the old
@@ -193,6 +212,9 @@ Items 3–6 and the wider engineering gaps are covered in `IMPROVEMENT_SCOPE.md`
 
 ## 7. Open questions
 
+- **Grid spacing** — the pages say 3 km. The land point counts in the dataset registry
+  match the public 2 km grid over the same area, and not a 3 km one. The grid spacing in
+  the header of one raw file would settle it. The pages stay as they are until then.
 - **GitHub Pages on `LLNL/MLAP`** — needs an organisation owner. Until then the
   canonical URL stays dark.
 - **`Trends/` provenance** — what is this work, and does it belong here?
