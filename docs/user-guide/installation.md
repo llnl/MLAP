@@ -2,7 +2,12 @@
 
 ## Requirements
 
-MLAP is pure Python and relies on the scientific Python stack:
+MLAP is pure Python and needs **Python 3.10**. Step 1 stops with an error on 3.11
+and newer, because it passes a set to `random.sample`, which no longer accepts one.
+Python 3.10 is no longer maintained, so your system may not offer it. `conda` and
+`uv` can both install it.
+
+It relies on the scientific Python stack:
 
 | Package | Used for |
 |---|---|
