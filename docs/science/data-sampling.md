@@ -91,6 +91,41 @@ If so, the falling R² reflects a more demanding evaluation rather than a worse
 model — but that interpretation is not established by these runs alone. A direct
 test would hold the test set fixed while varying only the training sample.
 
+### A test on unseen periods
+
+[Step 3](../user-guide/step3-train.md) scores a model on a random part of its own
+dataset. Almost every hour in the test set therefore also has rows in the training
+set. Such a score shows how well a model fills in grid points for hours it has
+seen, not how well it predicts a new date.
+
+A small test run in December 2026 separates the two. It used public data: the fuel
+moisture reanalysis of
+[Farguell et al. (2024)](https://www.mdpi.com/2571-6255/7/10/358), with weather
+from NOAA's HRRR model. A Random Forest of 30 trees was trained on 296 hours with
+about 250 grid points each, and on parts of that dataset. Every variant was scored
+on the same rows in two ways: on a random 20%, as in the studies above, and on
+periods of about ten months kept out of training.
+
+| Training data | Rows | R², random split | R², unseen periods |
+|---|---|---|---|
+| All hours, 250 points each | 72,000 | 0.847 | **0.782** |
+| Half the hours, 250 points | 36,000 | 0.855 | 0.773 |
+| A quarter of the hours, 250 points | 18,000 | **0.865** | 0.758 |
+| All hours, 125 points | 36,000 | 0.833 | 0.779 |
+| All hours, 62 points | 18,000 | 0.819 | 0.777 |
+
+The random split repeats the pattern in the archive: adding hours lowers the score
+and adding points raises it. On unseen periods, adding hours helps, and by more
+than adding points does. Four times the hours raises R² by 0.024, against 0.005 for
+four times the points.
+
+!!! warning "Treat the sampling advice as open"
+    This test is far smaller than the studies above, which used 2,000 hours or
+    more. It covers one dataset and one model, and its weather comes from a
+    different source. It shows that the choice of test set can reverse the
+    conclusion, not what the full-size answer is. The scripts are not in this
+    repository yet.
+
 !!! note "Consistency check"
     Dataset 41 (2,000 times × 3,000 grid points) appears in both studies and
     reports an identical R² of 0.8906 in each, confirming the two collections are
@@ -128,9 +163,12 @@ in `sample_first` — so its effect remains unquantified.
 
 ## Practical guidance
 
-- Spend sample budget on **grid points** before reference times. The spatial axis
-  showed clear, continuing returns; the temporal axis did not, and costs more per
-  row.
+- For a model that will predict **new dates**, favour reference times. The studies
+  above point to grid points, but they test on hours already seen in training, and
+  the [test on unseen periods](#a-test-on-unseen-periods) gave the opposite answer.
+  Repeat that test at your own size before committing to a large extraction.
+- To fill in **grid points for hours already sampled**, favour grid points. There
+  the spatial axis showed clear, continuing returns, and it costs less per row.
 - Around **6 million rows** (2,000 times × 3,000 points) reaches R² ≈ 0.89, which
   is close to what the largest datasets studied here achieve.
 - Small datasets are not disqualifying. The history studies below use 1 million

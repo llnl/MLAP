@@ -7,7 +7,8 @@ history parameters, ML hyperparameters, and the choice of physical quantities.
 ## How to read these results
 
 Every number here comes from the metric CSVs written by
-[Step 4](../user-guide/step4-evaluate.md). Unless stated otherwise:
+[Step 4](../user-guide/step4-evaluate.md), apart from a small test on public data
+that is marked as such. Unless stated otherwise:
 
 - The metric is **R² on the best 95% of test data** (`r2_score`, `test_p95`),
   which suppresses the handful of outliers that would otherwise dominate the
@@ -76,7 +77,9 @@ remaining three — `eval_000_test`, `eval_001_many_cases` and
 at once, superseded by the focused collections above and not cited.
 
 !!! info "Basis for these results"
-    Everything here is derived from the results archive and the source code.
+    Everything here is derived from the results archive and the source code,
+    apart from the small test on public data in
+    [Data Sampling](data-sampling.md#a-test-on-unseen-periods).
     Draft papers covering this work are in progress and unpublished; nothing on
     these pages depends on them, and no claim here should be read as a published
     finding.
@@ -108,9 +111,10 @@ unestablished rather than as a finding.
   [Multi-layer Perceptron](mlp.md#why-the-mlp-underperforms-random-forest).
 - **Most hyperparameters barely matter.** Two exceptions dominate everything
   else: Random Forest `bootstrap` and MLP `solver`.
-- **Spatial and temporal sampling behave differently.** More grid points improves
-  accuracy; more reference times does not. See
-  [Data Sampling](data-sampling.md).
+- **Spatial and temporal sampling behave differently.** On a random test split,
+  more grid points improves accuracy and more reference times does not. A small
+  test on periods kept out of training gave the opposite result, so the question is
+  open. See [Data Sampling](data-sampling.md#a-test-on-unseen-periods).
 - **Shortwave downward flux matters far more than precipitation**, and vapor
   pressure deficit does not substitute for temperature and humidity without loss.
   See [Physical Quantities](physical-quantities.md).
@@ -141,5 +145,5 @@ climate scenarios.
 
 The two cross-application studies are the most consequential, since the case for
 MLAP as a cheap surrogate rests on trained models generalizing beyond the
-conditions they were fitted to. That claim is currently argued from design rather
-than measured.
+conditions they were fitted to. That claim is currently argued from design, with
+only one [small test](data-sampling.md#a-test-on-unseen-periods) behind it.
