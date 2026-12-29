@@ -77,7 +77,15 @@ of the United States Government or Lawrence Livermore National Security, LLC,
 and shall not be used for advertising or product endorsement purposes.
 
 # License
-This software package is an Unclassified/Open-Source Distribution under the terms of the MIT license and has been approved by Lawrence Livermore National Laboratory for unrestricted release.
+MLAP is distributed under the terms of the MIT license. See [LICENSE](LICENSE)
+for the terms and [NOTICE](NOTICE) for the sponsorship statement and disclaimer.
+
+Version 1.0 has been approved by Lawrence Livermore National Laboratory for
+unrestricted release as an Unclassified/Open-Source Distribution.
+
+SPDX-License-Identifier: MIT
+
+LLNL-CODE-2001016
 
 # Project, repository, and authorship
 
@@ -94,5 +102,5 @@ Laboratory (LLNL)**.
 | **Release ID** | LLNL-CODE-2001016 |
 | **Release title** | Machine Learning Automation Pipeline (MLAP), v 1.0 |
 | **DOI** | [10.11578/dc.20250630.1](https://doi.org/10.11578/dc.20250630.1) ([OSTI record](https://www.osti.gov/biblio/code-157408)) |
-| **License** | MIT |
+| **License** | [MIT](LICENSE) |
 | **Contact** | pankaj.psu@gmail.com (primary), jha3@llnl.gov |
