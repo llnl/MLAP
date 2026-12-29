@@ -14,7 +14,7 @@ moisture; the middle of the pipeline is domain-neutral.
 | `overrides/` | Two Material template overrides — see below |
 | `Others/` | Archived and miscellaneous code, not part of the pipeline |
 | `ForClaude/` | Results archive and draft papers. **Gitignored**, local reference only |
-| `improvements.MD` | Internal plan for v2, with the implementation critique. **Gitignored** — do not quote it into published pages |
+| `IMPROVEMENT_PLAN.md` | Internal plan for v2 and the documentation, with the implementation critique. **Gitignored** — do not quote it into published pages |
 
 Each step is a `.py` file and that file is the source of truth. Some steps still
 carry a `.ipynb` beside them; those are history, not canonical, and are not kept
