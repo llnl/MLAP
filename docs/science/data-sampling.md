@@ -1,6 +1,6 @@
 # Data Sampling
 
-The raw dataset spans 21 years of hourly data on a 3 km grid — far more than can
+The raw dataset spans 21 years of hourly data on a 2 km grid — far more than can
 be trained on directly. [Step 1](../user-guide/step1-extract.md) subsamples it in
 time and space. How much of each is needed?
 

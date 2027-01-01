@@ -99,7 +99,8 @@ structure.
 ![10-hr FM prediction for California](../assets/fig-fm-map-california.png)
 
 /// caption
-10-hour FM prediction for the entire state of California at 2018-11-08_22.
+10-hour FM prediction for the whole grid, which covers most of California, at
+2018-11-08_22.
 ///
 
 <div class="grid" markdown>
