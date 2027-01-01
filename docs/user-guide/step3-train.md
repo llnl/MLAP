@@ -37,8 +37,8 @@ paying to retrain.
 ## Scaling
 
 Features arrive on wildly different scales — wind speed sits around
-\([0, 15]\) m/s while temperature (WRF outputs Kelvin − 300) runs
-\([-50, 20]\). Without scaling, distance-based and gradient-based models are
+\([0, 15]\) m/s and temperature around
+\([250, 320]\) K. Without scaling, distance-based and gradient-based models are
 dominated by whichever feature happens to have the largest numeric range.
 
 `scaler_type` selects the scikit-learn scaler:

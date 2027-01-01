@@ -82,7 +82,7 @@ everything available in the dataset:
 | Name | Definition |
 |---|---|
 | `UMag10` | Wind speed magnitude at 10 m (m/s) |
-| `T2` | Air temperature at 2 m (°C) |
+| `T2` | Air temperature at 2 m (K) |
 | `RH` | Relative humidity (%) |
 | `PRECIP` | Precipitation (cm) |
 | `SWDOWN` | Solar shortwave downward flux |
