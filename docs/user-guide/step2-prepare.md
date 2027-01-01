@@ -120,8 +120,9 @@ The threshold materially changes class balance:
 ```
 
 `FM_MC_levels` gives the class boundaries, which **need not be uniform**. The
-list above assigns label `0` for \(0.0 \le FM < 0.03\), label `1` for
-\(0.03 \le FM < 0.06\), and so on.
+list above assigns label `0` for \(0.0 \le FM \le 0.03\), label `1` for
+\(0.03 < FM \le 0.06\), and so on. A value equal to a limit goes into the lower
+class.
 
 ![Multi-class label distribution](../assets/fig-multiclass-labels.png)
 
