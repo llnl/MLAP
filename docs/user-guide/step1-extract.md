@@ -9,7 +9,7 @@ python Extract_DFM_Data.py json_extract_data.json
 
 ## What this step does
 
-The raw reanalysis dataset — 21 years of hourly data on a 3 km grid — is far too
+The raw reanalysis dataset — 21 years of hourly data on a 2 km grid — is far too
 large to train on in its entirety. Step 1 draws a manageable subsample across
 both time and space, and assembles it into a pandas DataFrame.
 
@@ -82,7 +82,7 @@ everything available in the dataset:
 | Name | Definition |
 |---|---|
 | `UMag10` | Wind speed magnitude at 10 m (m/s) |
-| `T2` | Air temperature at 2 m (°C) |
+| `T2` | Air temperature at 2 m (K) |
 | `RH` | Relative humidity (%) |
 | `PRECIP` | Precipitation (cm) |
 | `SWDOWN` | Solar shortwave downward flux |

@@ -75,7 +75,7 @@ Available quantities:
 |---|---|
 | `UMag10` | Wind speed magnitude at 10 m (m/s) |
 | `U10`, `V10` | Wind components at 10 m |
-| `T2` | Air temperature at 2 m (°C) |
+| `T2` | Air temperature at 2 m (K) |
 | `RH` | Relative humidity (%) |
 | `PRECIP` | Precipitation (cm) |
 | `SWDOWN` | Solar shortwave downward flux |

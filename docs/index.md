@@ -65,9 +65,9 @@ measured category and correlates well with overall wildfire potential. The 1-hou
 
 ## Source data
 
-Training data is an hourly FM and atmospheric reanalysis product covering
-California and parts of Nevada at **3 km spatial and 1 hour temporal resolution,
-spanning 2000–2020 (21 years)**.
+Training data is an hourly FM and atmospheric reanalysis product covering most
+of California and parts of Nevada at **2 km spatial and 1 hour temporal
+resolution, spanning 2000–2020 (21 years)**.
 
 It is the output of a fuel moisture data assimilation system combining a coupled
 atmosphere–fire model with observations from Remote Automatic Weather Stations
