@@ -10,6 +10,7 @@ moisture; the middle of the pipeline is domain-neutral.
 | Path | What it is |
 |---|---|
 | `MachineLearningAutomationPipleline/` | The pipeline, five steps plus `SimulationScripts/`. Note the spelling — it is misspelled in the repo and that is load-bearing for paths |
+| `tests/` | Tests of Steps 1 to 4 on made-up data. `tests/README.md` says how to run them |
 | `docs/` + `mkdocs.yml` | The documentation site (MkDocs Material) |
 | `overrides/` | Two Material template overrides — see below |
 | `Others/` | Archived and miscellaneous code, not part of the pipeline |
