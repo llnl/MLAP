@@ -28,8 +28,9 @@ experiment registry recording which features every run used:
 **https://drive.google.com/drive/folders/1Mi1s9He0AsPTgG9OjPES-twJyBbZREdV**
 
 See [Results archive](https://pkjha-aero.github.io/Wildfire_ML/science/overview/#results-archive)
-for its layout and how to trace any documented number back to the run that
-produced it.
+for its layout, how to trace any documented number back to the run that
+produced it, and how to check a copy against the
+[checksums](docs/assets/results-archive.sha256) of its 8,591 files.
 
 The pipeline has five stages, each driven by a JSON input file:
 

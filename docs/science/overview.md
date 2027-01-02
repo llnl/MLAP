@@ -41,6 +41,20 @@ published alongside the code.
 | `Output/Step5_Analyze/` | Fuel maps for California and sub-regions |
 | `Trends/` | Fuel moisture trend plots, 2015–2099 |
 
+### Check your copy
+
+[results-archive.sha256](../assets/results-archive.sha256) lists the SHA-256
+checksums of all 8,591 files. Save it in your copy of the `Wildfire_Results`
+folder and run this there:
+
+```bash
+sha256sum --check --quiet results-archive.sha256
+```
+
+On macOS, use `shasum -a 256` in place of `sha256sum`. On Windows, use Git Bash.
+Nothing is printed if every file is there and unchanged. Otherwise the command
+names each file that is missing or different.
+
 ### How to find the run behind a number
 
 Every study on these pages names the **evaluation collection** it came from —
