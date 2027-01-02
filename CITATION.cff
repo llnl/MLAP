@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use MLAP, please cite it as follows."
+message: "If you use MLAP, please cite the record under preferred-citation."
 type: software
 title: "Machine Learning Automation Pipeline"
 abstract: >-
@@ -11,18 +11,30 @@ authors:
   - family-names: "Jha"
     given-names: "Pankaj K."
     affiliation: "Lawrence Livermore National Laboratory"
-version: "1.0"
-date-released: "2024-09-18"
+version: "1.1"
+date-released: "2027-01-02"
 doi: "10.11578/dc.20250630.1"
 identifiers:
   - type: other
     value: "LLNL-CODE-2001016"
-    description: "LLNL release number"
+    description: "LLNL release number, given to version 1.0"
   - type: url
     value: "https://www.osti.gov/biblio/code-157408"
     description: "Record at the DOE Office of Scientific and Technical Information"
 license: MIT
 repository-code: "https://github.com/LLNL/MLAP"
+# The registered record of MLAP, which GitHub shows under "Cite this repository".
+preferred-citation:
+  type: software
+  title: "Machine Learning Automation Pipeline"
+  authors:
+    - family-names: "Jha"
+      given-names: "Pankaj K."
+      affiliation: "Lawrence Livermore National Laboratory"
+  year: 2024
+  doi: "10.11578/dc.20250630.1"
+  url: "https://www.osti.gov/biblio/code-157408"
+  notes: "LLNL-CODE-2001016"
 keywords:
   - machine learning
   - automation

@@ -150,6 +150,7 @@ Laboratory (LLNL)**.
 | **Release ID** | LLNL-CODE-2001016 |
 | **Release title** | Machine Learning Automation Pipeline (MLAP), v 1.0 |
 | **DOI** | [10.11578/dc.20250630.1](https://doi.org/10.11578/dc.20250630.1) ([OSTI record](https://www.osti.gov/biblio/code-157408)) |
+| **Releases** | [v1.1 and v1.0](https://github.com/LLNL/MLAP/releases) |
 | **License** | MIT |
 | **Contact** | pankaj.psu@gmail.com (primary), jha3@llnl.gov |
 

@@ -20,8 +20,7 @@ specific problem, and the review is direct evidence that they solve it.
     progress and unpublished, so nothing here depends on them.
 
     **What was assessed.** The code reviewed is
-    [`v1.0`](https://github.com/LLNL/MLAP/tree/v1.0), the project's first and
-    only release —
+    [`v1.0`](https://github.com/LLNL/MLAP/tree/v1.0), the project's first release —
     commit [`0c0714a`](https://github.com/LLNL/MLAP/commit/0c0714adb1d7d9a825ec5f30f5448b4b295cd282),
     dated **18 September 2024**. Browse it as it stood:
     [the repository at the tag](https://github.com/LLNL/MLAP/tree/v1.0),
