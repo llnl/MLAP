@@ -150,5 +150,4 @@ on them and checks the results, in about a minute. It needs about 1.5 GB of free
 memory, but no `orca`. Afterwards, `tests/output/` holds the made-up files, the JSON
 inputs, the datasets, the trained models and the evaluation tables, so you can see
 what each step reads and writes.
-[`tests/README.md`](https://github.com/LLNL/MLAP/blob/development/tests/README.md)
-has the details.
+[Testing](../development/testing.md) has the details.
