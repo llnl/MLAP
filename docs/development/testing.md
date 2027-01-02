@@ -17,7 +17,7 @@ incomplete input files, and real data.
 ## What runs on a pull request
 
 Opening a pull request starts two checks, and so does every later push to it. Their
-results appear at the bottom of the pull request's page after a few minutes.
+results appear at the bottom of the pull request's page after a minute or two.
 
 | Check | What it does | It fails when |
 |---|---|---|

@@ -2,6 +2,19 @@
 
 What was run, with which files, and what came out. Newest first. [README.md](README.md) explains the tests. Paths start from the project folder.
 
+## 1 January 2027, 23:57: first run on GitHub
+
+[Pull request #49](https://github.com/LLNL/MLAP/pull/49) started both checks of `.github/workflows/tests.yml` for the first time. Both passed without warnings ([run 53269090365](https://github.com/LLNL/MLAP/actions/runs/53269090365)).
+
+| Check | Result | Time |
+|---|---|---|
+| `tests / pipeline` | 37 tests passed, and 18 skipped without the archive | 56 s, of which the tests took 22 s |
+| `tests / website` | Strict build without warnings | 13 s |
+
+- **Code tested:** commit `a759a4c` of the pull request. The pipeline and the tests are those of `6abb476`
+- **Computer:** GitHub's `ubuntu-24.04`, with Python 3.10.22 and the packages installed anew from `tests/requirements.txt`
+- **Files:** the output is in the logs of the run. GitHub deletes them after some time
+
 ## 1 January 2027, 23:25: in a fresh copy, as on GitHub
 
 Before GitHub began to run the tests on every pull request, they were run here in the same way: in a new copy of the repository, without the results archive.
