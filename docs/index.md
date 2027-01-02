@@ -120,9 +120,9 @@ parameters, ML hyperparameters, and the choice of physical quantities.
 
     - **~8,600 output files** across 27 evaluation collections — every artifact
       traceable to its dataset, label, and model from filenames alone
-    - **Two independently assembled collections cross-validated** — dataset 41
-      reports an identical R² of 0.8906 in both, agreement that was not designed
-      in
+    - **Two collections built for different purposes lead to the same run** —
+      dataset 41 reports the same R² of 0.8906 in both, because the naming points
+      each of them to the same trained model
     - **The output answered a question it was never designed for** — diagnosing
       the MLP shortfall needed metrics no study had been set up to produce, and
       all of them were already there
