@@ -2,6 +2,48 @@
 
 What was run, with which files, and what came out. Newest first. [README.md](README.md) explains the tests. Paths start from the project folder.
 
+## 1 January 2027, 23:57: first run on GitHub
+
+[Pull request #49](https://github.com/LLNL/MLAP/pull/49) started both checks of `.github/workflows/tests.yml` for the first time. Both passed without warnings ([run 53269090365](https://github.com/LLNL/MLAP/actions/runs/53269090365)).
+
+| Check | Result | Time |
+|---|---|---|
+| `tests / pipeline` | 37 tests passed, and 18 skipped without the archive | 56 s, of which the tests took 22 s |
+| `tests / website` | Strict build without warnings | 13 s |
+
+- **Code tested:** commit `a759a4c` of the pull request. The pipeline and the tests are those of `6abb476`
+- **Computer:** GitHub's `ubuntu-24.04`, with Python 3.10.22 and the packages installed anew from `tests/requirements.txt`
+- **Files:** the output is in the logs of the run. GitHub deletes them after some time
+
+## 1 January 2027, 23:25: in a fresh copy, as on GitHub
+
+Before GitHub began to run the tests on every pull request, they were run here in the same way: in a new copy of the repository, without the results archive.
+
+- **Code tested:** the pipeline and the tests of commit `6abb476` of branch `development`, unchanged
+- **Computer, environment and data:** the same as in the first runs below, but with one step at a time instead of three
+
+| Part | Command in `tests/` | Passed | Failed | Skipped | Time | Report in `tests/output/reports/` |
+|---|---|---|---|---|---|---|
+| All tests, without the archive | `pytest` | 37 | 0 | 18 | 71 s | `2027-01-01_232516.md` |
+| Archived Step 4 tables, with `MLAP_ARCHIVE` set | `pytest test_archive.py` | 18 | 0 | 0 | 36 s | `2027-01-01_232626.md` |
+
+The 18 skipped tests are the ones in the second row.
+
+A dry run of `pip` found all packages in `tests/requirements.txt` for Python 3.10.
+
+### Check of the website's check
+
+Four errors were planted in a temporary copy of the website's files, one at a time, and each copy was built with `mkdocs build --strict` (MkDocs 1.6.1):
+
+| Planted error | Result |
+|---|---|
+| A page is missing from the navigation | The build fails |
+| A link leads to a page that does not exist | The build fails |
+| A link leads to a heading that does not exist | The build fails |
+| A link to another website is broken | The build passes, because such links are not checked |
+
+Leave out the quiet option `-q`. With it, the build passed in spite of a broken link.
+
 ## 1 January 2027: first version of the tests
 
 - **Code tested:** commit `5d87111` of branch `development`, unchanged

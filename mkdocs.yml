@@ -12,6 +12,8 @@ copyright: >-
 docs_dir: docs
 
 validation:
+  nav:
+    omitted_files: warn
   links:
     anchors: warn
     absolute_links: info
@@ -103,4 +105,5 @@ nav:
           - Multi-layer Perceptron: science/mlp.md
   - Development:
       - Contributing: development/contributing.md
+      - Testing: development/testing.md
       - Optimizations in the Source: development/optimizations.md

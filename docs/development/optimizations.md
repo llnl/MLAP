@@ -5,21 +5,21 @@ deliberate choices in the source exist to keep that tractable. They are
 collected here because they are easy to miss when reading a single step, and
 because two of them change the *numbers*, not just the runtime.
 
-Line numbers refer to the `development` branch.
+Line numbers refer to release `v1.1`.
 
 ## What is optimized, and where
 
 | Optimization | Purpose | Where |
 |---|---|---|
-| **`float16` arrays for all features, labels and elevation** | Quarter the memory of `float64` | [`Extract_DFM_Data_Helper.py`](https://github.com/LLNL/MLAP/blob/development/MachineLearningAutomationPipleline/Step1_ExtractData/Extract_DFM_Data_Helper.py) — 1088, 1227, 1231, 1235 |
+| **`float16` arrays for all features, labels and elevation** | Quarter the memory of `float64` | [`Extract_DFM_Data_Helper.py`](https://github.com/LLNL/MLAP/blob/v1.1/MachineLearningAutomationPipleline/Step1_ExtractData/Extract_DFM_Data_Helper.py) — 1088, 1227, 1231, 1235 |
 | **`int32` index columns** (time, grid, `j`, `i`) | Halve the memory of `int64` | same file — 1219–1225 |
-| **`reduce_data_size`** — `float64`→`float16`, `int64`→`int32` | Catch anything still at full width | [`Prepare_TrainTest_Data_Helper.py`](https://github.com/LLNL/MLAP/blob/development/MachineLearningAutomationPipleline/Step2_PrepareData/Prepare_TrainTest_Data_Helper.py) — 63 |
+| **`reduce_data_size`** — `float64`→`float16`, `int64`→`int32` | Catch anything still at full width | [`Prepare_TrainTest_Data_Helper.py`](https://github.com/LLNL/MLAP/blob/v1.1/MachineLearningAutomationPipleline/Step2_PrepareData/Prepare_TrainTest_Data_Helper.py) — 63 |
 | **`int16` for computed class labels** | Class indices need one byte of range | same file — 266, 286 |
-| **Temporal downsampling** — `percent_files_to_use` | Read a fraction of available time steps | [`Extract_DFM_Data.py`](https://github.com/LLNL/MLAP/blob/development/MachineLearningAutomationPipleline/Step1_ExtractData/Extract_DFM_Data.py) — 69, 171 |
+| **Temporal downsampling** — `percent_files_to_use` | Read a fraction of available time steps | [`Extract_DFM_Data.py`](https://github.com/LLNL/MLAP/blob/v1.1/MachineLearningAutomationPipleline/Step1_ExtractData/Extract_DFM_Data.py) — 69, 171 |
 | **Spatial downsampling** — `percent_grid_points_to_use` | Sample a fraction of grid points | same file — 70, 291 |
-| **Reading only sampled points** — `read_data_at_sampled_times_and_grids` | Keep the sampled grid points, not whole files, in memory | [`Extract_DFM_Data_Helper.py`](https://github.com/LLNL/MLAP/blob/development/MachineLearningAutomationPipleline/Step1_ExtractData/Extract_DFM_Data_Helper.py) — 1112 |
+| **Reading only sampled points** — `read_data_at_sampled_times_and_grids` | Keep the sampled grid points, not whole files, in memory | [`Extract_DFM_Data_Helper.py`](https://github.com/LLNL/MLAP/blob/v1.1/MachineLearningAutomationPipleline/Step1_ExtractData/Extract_DFM_Data_Helper.py) — 1112 |
 | **Arrays instead of dictionaries** for each point read | Remove per-value dictionary overhead | same file — 1081; selected in `Extract_DFM_Data.py` — 330 |
-| **Row pruning** — `prune_data` | Drop rows outside a useful range before training | [`Prepare_TrainTest_Data.py`](https://github.com/LLNL/MLAP/blob/development/MachineLearningAutomationPipleline/Step2_PrepareData/Prepare_TrainTest_Data.py) — 167 |
+| **Row pruning** — `prune_data` | Drop rows outside a useful range before training | [`Prepare_TrainTest_Data.py`](https://github.com/LLNL/MLAP/blob/v1.1/MachineLearningAutomationPipleline/Step2_PrepareData/Prepare_TrainTest_Data.py) — 167 |
 | **Pickle checkpointing between stages** | Each step persists its output so the next never recomputes it | same file — 156, 290 |
 
 The two downsampling controls are the ones with a documented effect on
@@ -110,7 +110,7 @@ narrow to matter.
 ## One optimization not taken
 
 Models are constructed with default arguments
-([`TrainModel_Helper.py`](https://github.com/LLNL/MLAP/blob/development/MachineLearningAutomationPipleline/Step3_TrainModel/TrainModel_Helper.py) — 96, 108):
+([`TrainModel_Helper.py`](https://github.com/LLNL/MLAP/blob/v1.1/MachineLearningAutomationPipleline/Step3_TrainModel/TrainModel_Helper.py) — 96, 108):
 
 ```python
 model = RandomForestRegressor()

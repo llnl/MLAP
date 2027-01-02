@@ -19,6 +19,8 @@ pytest --ignore=test_archive.py     # without the archived results, about 1 minu
 pytest --reuse                      # only the checks, on the results of the last run
 ```
 
+GitHub runs them on every pull request, without the archive test. The website's page on [testing](../docs/development/testing.md) says what runs there, and lists more ways to run single parts by hand.
+
 The steps run three at a time and need about 1.5 GB of free memory. The output takes about 50 MB in `output/`, with a report of each run in `output/reports/`. Git ignores that folder.
 
 The archive test needs the results archive, which the [main README](../README.md) links to, in `ForClaude/Wildfire_Results/`. Set `MLAP_ARCHIVE` if it is somewhere else. Without it, the test is skipped.

@@ -87,6 +87,12 @@ generated from the source.
 If you are modifying a function, adding a docstring is welcome. Enough coverage
 would make an API reference worth generating.
 
+## Testing a change
+
+Every pull request is tested on GitHub: Steps 1 to 4 run on made-up data, and this
+site is built strictly. You can run the same tests, and some more, on your own
+computer before you open one. [Testing](testing.md) explains both.
+
 ## Building the documentation
 
 ```bash
