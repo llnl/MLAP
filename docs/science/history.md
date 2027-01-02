@@ -4,11 +4,14 @@ MLAP predicts fuel moisture at a reference time from the history of atmospheric
 conditions preceding it. Two parameters define that history:
 
 - \(t_{max\_history}\) (`max_history_to_consider`) — how far back to look
-- \(t_{history}\) (`history_interval`) — how often to sample within that window
+- \(t_{history}\) (`history_interval`) — how often to sample within that window,
+  that is, the temporal resolution of the history
 
 Both drive feature count directly, so both trade accuracy against cost.
 
 ## Effect of maximum history
+
+*Source: `eval_011_max_hist_effect`*
 
 Five datasets were extracted with \(t_{history}\) fixed at 4 h and
 \(t_{max\_history}\) varied from 32 to 48 hours. Each has 3,000 reference times
@@ -33,6 +36,20 @@ Correlation between ground truth and predicted FM for datasets varying in maximu
 history.
 ///
 
+The cost rises much faster than the accuracy:
+
+| Dataset | \(t_{max\_history}\) | Extraction time | Memory | R² (test p95) |
+|---|---|---|---|---|
+| 46 | 32 h | 50.5 h | 43.4 GB | 0.8937 |
+| 63 | 36 h | 56.8 h | 45.7 GB | 0.8981 |
+| 64 | 40 h | 61.9 h | 49.6 GB | 0.9000 |
+| 65 | 44 h | 69.2 h | 53.6 GB | 0.9010 |
+| 66 | 48 h | 74.0 h | 57.5 GB | 0.9028 |
+
+Going from 32 to 48 hours adds 23.5 hours of extraction, 46% more, and 32% more
+memory. See [Time and memory](../user-guide/step1-extract.md#time-and-memory) for
+what these figures measure.
+
 The physics is sensible — more history covers more of the drying and wetting
 cycle a fuel element has experienced — but the returns do not justify the cost
 for 10-hour fuels. **\(t_{max\_history} = 32\) h is the recommended baseline.**
@@ -40,7 +57,9 @@ for 10-hour fuels. **\(t_{max\_history} = 32\) h is the recommended baseline.**
 Larger fuel categories equilibrate more slowly, so 100-hour and 1000-hour fuels
 would be expected to need longer windows. That has not been tested.
 
-## Effect of history interval
+## Effect of history interval (temporal resolution)
+
+*Source: `eval_026_temp_resol`*
 
 Four datasets were extracted with \(t_{max\_history}\) fixed at 32 h and
 \(t_{history}\) varied. These use 1,000 reference times and 1,000 grid points —
@@ -74,6 +93,11 @@ too coarse to resolve the diurnal cycle that drives 10-hour fuel moisture. The
 
 **\(t_{history} = 4\) h is the recommended baseline** — finer sampling costs a
 great deal for very little, and coarser sampling degrades quickly.
+
+No extraction timings were recorded for these four datasets. Cost follows the
+number of history times, so the
+[estimate](../user-guide/step1-extract.md#estimating-a-new-dataset) puts the 1 h
+dataset at 3.7 times the time of the 4 h one: about 21 hours against 6.
 
 ## Combined guidance
 

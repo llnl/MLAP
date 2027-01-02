@@ -3,7 +3,7 @@ site_description: >-
   Machine Learning Automation Pipeline for wildfire fuel moisture prediction
 site_url: https://software.llnl.gov/MLAP/
 repo_url: https://github.com/LLNL/MLAP
-repo_name: LLNL/MLAP
+repo_name: Lawrence Livermore GitHub
 copyright: >-
   Pankaj K. Jha &middot; Lawrence Livermore National Laboratory &middot;
   <a href="https://github.com/LLNL/MLAP">github.com/LLNL/MLAP</a> &middot;
@@ -12,6 +12,8 @@ copyright: >-
 docs_dir: docs
 
 validation:
+  nav:
+    omitted_files: warn
   links:
     anchors: warn
     absolute_links: info
@@ -19,6 +21,9 @@ validation:
 
 theme:
   name: material
+  custom_dir: overrides
+  icon:
+    repo: fontawesome/brands/github
   features:
     - navigation.expand
     - navigation.top
@@ -61,6 +66,7 @@ markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
+  - pymdownx.mark
   - pymdownx.snippets
   - pymdownx.superfences
 
@@ -76,7 +82,7 @@ plugins:
 
 nav:
   - Home: index.md
-  - Design Assessment: design-assessment.md
+  - Claude Opus Score Card: claude-score-card.md
   - User Guide:
       - Getting Started:
           - Installation: user-guide/installation.md
@@ -90,11 +96,14 @@ nav:
       - Reference:
           - JSON Reference: user-guide/json-reference.md
   - Science with MLAP:
-      - Overview: science/overview.md
+      - Science Overview: science/overview.md
       - Assessments:
           - Data Sampling: science/data-sampling.md
           - Historical Data: science/history.md
-          - ML Parameters: science/ml-parameters.md
+          - Random Forest Parameters: science/ml-parameters.md
           - Physical Quantities: science/physical-quantities.md
+          - Multi-layer Perceptron: science/mlp.md
   - Development:
       - Contributing: development/contributing.md
+      - Testing: development/testing.md
+      - Optimizations in the Source: development/optimizations.md

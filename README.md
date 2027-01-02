@@ -17,7 +17,20 @@ at the development mirror, which is built from the same sources:
 - [User Guide](https://pkjha-aero.github.io/Wildfire_ML/user-guide/installation/) — installation and a page per pipeline step
 - [JSON Reference](https://pkjha-aero.github.io/Wildfire_ML/user-guide/json-reference/) — every input parameter, searchable
 - [Scientific Assessment](https://pkjha-aero.github.io/Wildfire_ML/science/overview/) — what the simulations show
-- [Design Assessment](https://pkjha-aero.github.io/Wildfire_ML/design-assessment/) — independent review of the automation architecture
+- [Claude Opus Score Card](https://pkjha-aero.github.io/Wildfire_ML/claude-score-card/) — independent review of the automation architecture by Claude Opus 5
+
+# Results archive
+
+The simulation output behind the documentation — 27 evaluation collections, 757
+CSV files, the Step 1 input configurations, and `WildfireDataDefn.xlsx`, the
+experiment registry recording which features every run used:
+
+**https://drive.google.com/drive/folders/1Mi1s9He0AsPTgG9OjPES-twJyBbZREdV**
+
+See [Results archive](https://pkjha-aero.github.io/Wildfire_ML/science/overview/#results-archive)
+for its layout, how to trace any documented number back to the run that
+produced it, and how to check a copy against the
+[checksums](docs/assets/results-archive.sha256) of its 8,591 files.
 
 The pipeline has five stages, each driven by a JSON input file:
 
@@ -39,6 +52,15 @@ pip install -r requirements-docs.txt
 mkdocs serve
 ```
 
+# Citing MLAP
+
+> Jha, P. K. (2024). *Machine Learning Automation Pipeline* [Computer software].
+> https://doi.org/10.11578/dc.20250630.1
+
+The DOI is registered with the Department of Energy's Office of Scientific and
+Technical Information, as [OSTI record 157408](https://www.osti.gov/biblio/code-157408).
+[CITATION.cff](CITATION.cff) holds the same details for reference managers.
+
 # Sponsorship
 This work was performed under the auspices of the U.S. Department of Energy by Lawrence Livermore National Laboratory under Contract `DE-AC52-07NA27344` and was supported by the LLNL-LDRD Program under Project No. `22-SI-008.`
 
@@ -57,7 +79,15 @@ of the United States Government or Lawrence Livermore National Security, LLC,
 and shall not be used for advertising or product endorsement purposes.
 
 # License
-This software package is an Unclassified/Open-Source Distribution under the terms of the MIT license and has been approved by Lawrence Livermore National Laboratory for unrestricted release.
+MLAP is distributed under the terms of the MIT license. See [LICENSE](LICENSE)
+for the terms and [NOTICE](NOTICE) for the sponsorship statement and disclaimer.
+
+Version 1.0 has been approved by Lawrence Livermore National Laboratory for
+unrestricted release as an Unclassified/Open-Source Distribution.
+
+SPDX-License-Identifier: MIT
+
+LLNL-CODE-2001016
 
 # Project, repository, and authorship
 
@@ -73,5 +103,7 @@ Laboratory (LLNL)**.
 | **Development mirror** | **[Live and up-to-date]** https://pkjha-aero.github.io/Wildfire_ML/ |
 | **Release ID** | LLNL-CODE-2001016 |
 | **Release title** | Machine Learning Automation Pipeline (MLAP), v 1.0 |
-| **License** | MIT |
+| **DOI** | [10.11578/dc.20250630.1](https://doi.org/10.11578/dc.20250630.1) ([OSTI record](https://www.osti.gov/biblio/code-157408)) |
+| **Releases** | [v1.1 and v1.0](https://github.com/LLNL/MLAP/releases). [CHANGELOG.md](CHANGELOG.md) says what changed |
+| **License** | [MIT](LICENSE) |
 | **Contact** | pankaj.psu@gmail.com (primary), jha3@llnl.gov |

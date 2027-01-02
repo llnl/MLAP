@@ -120,8 +120,9 @@ The threshold materially changes class balance:
 ```
 
 `FM_MC_levels` gives the class boundaries, which **need not be uniform**. The
-list above assigns label `0` for \(0.0 \le FM < 0.03\), label `1` for
-\(0.03 \le FM < 0.06\), and so on.
+list above assigns label `0` for \(0.0 \le FM \le 0.03\), label `1` for
+\(0.03 < FM \le 0.06\), and so on. A value equal to a limit goes into the lower
+class.
 
 ![Multi-class label distribution](../assets/fig-multiclass-labels.png)
 
@@ -133,7 +134,7 @@ moisture.
 ## Pruning outliers
 
 ML methods often perform very differently across portions of the sample. Where a
-clear cutoff exists, `prune_data` restricts training to a range:
+clear cutoff exists, `prune_data` restricts the dataset to a range:
 
 ```json
 "prune_data": { "FM_10hr": [0.00001, 0.3] }
@@ -143,9 +144,10 @@ This keeps only rows where 10-hour FM falls in \([10^{-5}, 0.3]\). Pruning can b
 applied to several variables at once, each with its own range.
 
 !!! warning "Not the same as best-95% evaluation"
-    Pruning removes rows from the **training** data. The `test_p95` and
-    `test_p90` metrics in [Step 3](step3-train.md#evaluation-datasets) instead
-    rank *predictions* by error and discard the worst. The two are unrelated.
+    Pruning removes rows **before** the split into training and test data, so the
+    scores do not cover the pruned range either. The `test_p95` and `test_p90`
+    metrics in [Step 3](step3-train.md#evaluation-datasets) instead rank
+    *predictions* by error and discard the worst. The two are unrelated.
 
 ## Sample configuration
 

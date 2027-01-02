@@ -12,6 +12,15 @@ planning and protection decisions for wildlands, populations, and infrastructure
 Every stage is driven by a JSON input file, so large parametric studies can be
 run and interpreted without hand-editing code.
 
+!!! info "Built for wildfire, designed more generally"
+    The quantities throughout this documentation are wildfire's, but the
+    structure is not specific to it: MLAP relates a target variable to the
+    history of driving variables preceding it on a spatiotemporal grid. Other
+    atmospheric-science problems of that shape can use the same machinery with
+    different variables — see
+    [Applicability beyond wildfire](claude-score-card.md#applicability-beyond-wildfire)
+    for what transfers unchanged and what would need code.
+
 ## The pipeline
 
 ![Stages in the machine learning automation pipeline](assets/fig-mlap-stages.png)
@@ -56,9 +65,9 @@ measured category and correlates well with overall wildfire potential. The 1-hou
 
 ## Source data
 
-Training data is an hourly FM and atmospheric reanalysis product covering
-California and parts of Nevada at **3 km spatial and 1 hour temporal resolution,
-spanning 2000–2020 (21 years)**.
+Training data is an hourly FM and atmospheric reanalysis product covering most
+of California and parts of Nevada at **2 km spatial and 1 hour temporal
+resolution, spanning 2000–2020 (21 years)**.
 
 It is the output of a fuel moisture data assimilation system combining a coupled
 atmosphere–fire model with observations from Remote Automatic Weather Stations
@@ -83,6 +92,10 @@ A fuel map obtained from a trained ML model at a prescribed time over a
 prescribed region.
 ///
 
+!!! warning "The values on this map are too high"
+    It shows what a fuel map looks like and is not an estimate to use.
+    [Step 5](user-guide/step5-analyze.md#example-output) explains why.
+
 Predictions are not limited to the training domain. A trained model can be
 applied to weather data outside the temporal and spatial range it was trained on
 — including forecasts and other climate scenarios — provided the required
@@ -94,26 +107,33 @@ The [Science with MLAP](science/overview.md) section documents what the
 simulations show: how prediction accuracy responds to data sampling, history
 parameters, ML hyperparameters, and the choice of physical quantities.
 
-## Design assessment
+## Claude Opus score card
 
-!!! success "Independently reviewed — 8/10 for automation design"
+!!! success "Independently reviewed — 9.5/10 for automation design"
 
     MLAP's naming conventions exist to keep large parametric studies
-    interpretable long after they are run. An independent review tested that
-    claim directly: given **594 MB of accumulated output** and no access to the
-    machine that produced it, could every number be traced back to the
+    interpretable long after they are run. An independent review by
+    **[Claude Opus 5](https://www.anthropic.com/claude/opus)** tested that
+    claim directly: given the source code and the results archive, and no access
+    to the machine that produced them, could every number be traced back to the
     configuration that generated it?
 
     - **~8,600 output files** across 27 evaluation collections — every artifact
       traceable to its dataset, label, and model from filenames alone
-    - **Two independently assembled collections cross-validated** — dataset 41
-      reports an identical R² of 0.8906 in both, agreement that was not designed
-      in
+    - **Two collections built for different purposes lead to the same run** —
+      dataset 41 reports the same R² of 0.8906 in both, because the naming points
+      each of them to the same trained model
+    - **The output answered a question it was never designed for** — diagnosing
+      the MLP shortfall needed metrics no study had been set up to produce, and
+      all of them were already there
     - **Fourteen parameter studies** existing only as output, never written up,
-      were recovered in full — including the largest hyperparameter effect in the
-      assessment
+      were recovered in full
 
-    [Read the full assessment](design-assessment.md){ .md-button .md-button--primary }
+    The review scores each criterion, states what would close the remaining
+    gap, and reads the same evidence for
+    [what it says about the author](claude-score-card.md#deciphering-the-authors-architecting-and-research-skills).
+
+    [Read the score card](claude-score-card.md){ .md-button .md-button--primary }
 
 ## Project, repository, and authorship
 
@@ -129,8 +149,28 @@ Laboratory (LLNL)**.
 | **Development mirror** | **[Live and up-to-date]** <https://pkjha-aero.github.io/Wildfire_ML/> |
 | **Release ID** | LLNL-CODE-2001016 |
 | **Release title** | Machine Learning Automation Pipeline (MLAP), v 1.0 |
+| **DOI** | [10.11578/dc.20250630.1](https://doi.org/10.11578/dc.20250630.1) ([OSTI record](https://www.osti.gov/biblio/code-157408)) |
+| **Releases** | [v1.1 and v1.0](https://github.com/LLNL/MLAP/releases) |
 | **License** | MIT |
 | **Contact** | pankaj.psu@gmail.com (primary), jha3@llnl.gov |
+
+### Citing MLAP
+
+Jha, P. K. (2024). *Machine Learning Automation Pipeline* [Computer software].
+<https://doi.org/10.11578/dc.20250630.1>
+
+```bibtex
+@misc{jha2024mlap,
+  author       = {Jha, Pankaj K.},
+  title        = {Machine Learning Automation Pipeline},
+  year         = {2024},
+  howpublished = {Computer software, LLNL-CODE-2001016},
+  doi          = {10.11578/dc.20250630.1},
+  url          = {https://www.osti.gov/biblio/code-157408}
+}
+```
+
+`CITATION.cff` in the repository holds the same details for reference managers.
 
 !!! note "Two documentation URLs"
     **`software.llnl.gov/MLAP`** is the canonical home. LLNL serves its GitHub

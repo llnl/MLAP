@@ -37,8 +37,8 @@ paying to retrain.
 ## Scaling
 
 Features arrive on wildly different scales — wind speed sits around
-\([0, 15]\) m/s while temperature (WRF outputs Kelvin − 300) runs
-\([-50, 20]\). Without scaling, distance-based and gradient-based models are
+\([0, 15]\) m/s and temperature around
+\([250, 320]\) K. Without scaling, distance-based and gradient-based models are
 dominated by whichever feature happens to have the largest numeric range.
 
 `scaler_type` selects the scikit-learn scaler:
@@ -76,6 +76,28 @@ chosen automatically from the `label_type` set in
 
 `"Linear"` has no classification counterpart. The framework is straightforward to
 extend with additional models.
+
+### Ready-made configuration files
+
+The repository ships one configuration per model, already filled in, so each can
+be run without writing a config from scratch:
+
+| File | `model_name` | `model_count` | `params` |
+|---|---|---|---|
+| `json_train_model_Linear.json` | `Linear` | 4 | empty — scikit-learn defaults |
+| `json_train_model_RF.json` | `RF` | 3 | empty — scikit-learn defaults |
+| `json_train_model_GB.json` | `GB` | 5 | empty — scikit-learn defaults |
+| `json_train_model_MLP.json` | `MLP` | 1 | 23 parameters set explicitly |
+| `json_train_model_SVM.json` | `SVM` | 2 | 10 parameters set explicitly |
+
+All five use `scaler_type` `Standard`, a `test_data_frac` of 0.2 and the same
+`qois_for_training` of `["UMag10", "T2", "RH", "PREC", "SW"]`, so they differ
+only in the model and its parameters.
+
+The `model_count` values are the identifiers these configurations carry through
+the rest of the pipeline — see
+[Nomenclature](running-on-hpc.md#nomenclature). They are distinct so the five can
+coexist in one study.
 
 ## Model hyperparameters
 
@@ -150,8 +172,8 @@ obscure how the model performs on the bulk of the data.
 
 ## Regression metrics
 
-All seven are computed on all four datasets, giving 28 numbers per
-(dataset, label, model) combination:
+All seven are computed on all four datasets **unconditionally** — 28 numbers per
+(dataset, label, model) combination, with nothing to configure:
 
 | Metric | Definition |
 |---|---|

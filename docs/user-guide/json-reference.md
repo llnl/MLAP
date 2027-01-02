@@ -3,8 +3,7 @@
 Every parameter across all five steps, in one page. Use your browser's find, or
 the search box above.
 
-Parameters are documented as the **code reads them**. Where the published papers
-differ, the code is authoritative and the difference is noted.
+Parameters are documented as the **code reads them**.
 
 ---
 
@@ -36,9 +35,9 @@ count is \(n_{history} \times n_{QoIs} + 1\) (the \(+1\) being elevation).
 
 | Key | Type | Options | Description |
 |---|---|---|---|
-| `sample_first` | string | `"time"`, `"space"` | Whether times or grid points are sampled first |
+| `sample_first` | string | `"time"` | Draws times first, then grid points for each. `"space"` is accepted but not implemented, and saves no dataset |
 | `time` | string | `"random"`, `"uniform"` | Temporal sampling strategy |
-| `space` | string | `"random"`, `"uniform"` | Spatial sampling strategy |
+| `space` | string | `"random"` | Spatial sampling strategy. Grid points are drawn at random |
 
 ### `nevada_data`
 
@@ -61,13 +60,13 @@ Removes the Nevada portion of the domain, since the study focuses on California.
 | `SJSU_RRM_Maps` | object | Maps MLAP quantity names to E3SM RRM variable names |
 
 !!! warning "Renamed from `features_to_read`"
-    This key is `qois_to_read`. Appendix A.1 of the MLAP software paper shows the
-    older name `features_to_read`; the code has since been renamed and the paper
-    was not updated. The paper's Table 1 already uses the current name.
+    This key is `qois_to_read`. It was previously `features_to_read`, renamed
+    because the list holds quantities of interest — features are those
+    quantities multiplied by the number of history times.
 
-    All archived example configurations under
-    `Wildfire_Scratch/InputJson/Extract/` still use the old key and **will not
-    run against current code** without updating it.
+    All archived configurations in `InputJson/Extract/` of the
+    [results archive](../science/overview.md#results-archive) still use the old key
+    and **will not run against current code** without updating it.
 
 Available quantities:
 
@@ -75,7 +74,7 @@ Available quantities:
 |---|---|
 | `UMag10` | Wind speed magnitude at 10 m (m/s) |
 | `U10`, `V10` | Wind components at 10 m |
-| `T2` | Air temperature at 2 m (°C) |
+| `T2` | Air temperature at 2 m (K) |
 | `RH` | Relative humidity (%) |
 | `PRECIP` | Precipitation (cm) |
 | `SWDOWN` | Solar shortwave downward flux |
@@ -175,8 +174,8 @@ Variable-to-range pairs limiting which rows are kept:
 "prune_data": { "FM_10hr": [0.00001, 0.3] }
 ```
 
-Several variables may be pruned at once. This removes rows from training, and is
-unrelated to the `test_p95` / `test_p90` metrics.
+Several variables may be pruned at once. This removes rows before the split into
+training and test data, and is unrelated to the `test_p95` / `test_p90` metrics.
 
 ### `qoi_to_plot`
 
@@ -214,11 +213,7 @@ unrelated to the `test_p95` / `test_p90` metrics.
 | `model_name` | string | `"Linear"`, `"SVM"`, `"RF"`, `"MLP"`, or `"GB"` |
 | `params` | object | Hyperparameters passed to the scikit-learn constructor. `{}` uses defaults |
 
-!!! warning "Paper lists only three scalers"
-    EMS Table 6 states four scaling options are available but lists only
-    `MinMax`, `MaxAbs` and `Robust`. The fourth is `Standard`
-    (`StandardScaler`), which is what the repository's Random Forest
-    configuration uses. An unrecognized value raises a `ValueError`.
+An unrecognized `scaler_type` raises a `ValueError`.
 
 Model mapping:
 
@@ -229,6 +224,75 @@ Model mapping:
 | `"RF"` | `RandomForestRegressor` | `RandomForestClassifier` |
 | `"MLP"` | `MLPRegressor` | `MLPClassifier` |
 | `"GB"` | `GradientBoostingRegressor` | `GradientBoostingClassifier` |
+
+#### `models.params`
+
+Whatever appears here is handed straight to the scikit-learn constructor, so any
+argument that estimator accepts is valid and MLAP needs no change to support it.
+An empty `{}` uses scikit-learn defaults, which is what the Linear, Random Forest
+and Gradient Boosting configurations do.
+
+Two of the shipped configurations populate it. The values below are what the
+repository ships, not recommendations — see
+[ML Parameters](../science/ml-parameters.md) and
+[Multi-layer Perceptron](../science/mlp.md) for what the studies found.
+
+**`json_train_model_MLP.json`** — `MLPRegressor` / `MLPClassifier`:
+
+| Key | Shipped value | Meaning |
+|---|---|---|
+| `hidden_layer_sizes` | `[15, 15]` | Neurons per hidden layer |
+| `activation` | `"relu"` | `"identity"`, `"logistic"`, `"tanh"`, `"relu"` |
+| `solver` | `"adam"` | `"lbfgs"`, `"sgd"`, `"adam"` |
+| `alpha` | `0.0001` | L2 penalty strength |
+| `batch_size` | `"auto"` | Minibatch size for `sgd` / `adam` |
+| `learning_rate` | `"constant"` | `"constant"`, `"invscaling"`, `"adaptive"` — `sgd` only |
+| `learning_rate_init` | `0.001` | Initial step size |
+| `power_t` | `0.5` | Exponent for `"invscaling"` |
+| `max_iter` | `500` | Maximum iterations (epochs for `sgd` / `adam`) |
+| `shuffle` | `true` | Reshuffle samples each iteration |
+| `random_state` | `null` | Seed for reproducibility |
+| `tol` | `0.001` | Convergence tolerance — see the warning below |
+| `verbose` | `true` | Print progress |
+| `warm_start` | `false` | Reuse the previous solution |
+| `momentum` | `0.9` | Momentum for `sgd` |
+| `nesterovs_momentum` | `true` | Nesterov momentum for `sgd` |
+| `early_stopping` | `false` | Stop on validation score instead of loss |
+| `validation_fraction` | `0.1` | Hold-out fraction when `early_stopping` is on |
+| `beta_1`, `beta_2` | `0.9`, `0.999` | `adam` decay rates |
+| `epsilon` | `1e-8` | `adam` numerical stability |
+| `n_iter_no_change` | `10` | Iterations without improvement before stopping |
+| `max_fun` | `15000` | Maximum loss-function calls for `lbfgs` |
+
+!!! warning "The shipped `tol` stops training too early on small datasets"
+    Training stops when the loss fails to improve by more than `tol` for
+    `n_iter_no_change` iterations in a row. The shipped value of `1e-3` is close
+    to the size of the loss itself, so this happens after about 15 iterations
+    whatever the size of the dataset. With tens of thousands of training rows that
+    is far too few, and a value such as `1e-6` scores much higher. With several
+    hundred thousand rows it made almost no difference in a test. See
+    [Why the MLP underperforms Random Forest](../science/mlp.md#why-the-mlp-underperforms-random-forest).
+
+**`json_train_model_SVM.json`** — `SVR` / `SVC`:
+
+| Key | Shipped value | Meaning |
+|---|---|---|
+| `kernel` | `"rbf"` | `"linear"`, `"poly"`, `"rbf"`, `"sigmoid"`, `"precomputed"` |
+| `degree` | `3` | Polynomial degree — `"poly"` only |
+| `gamma` | `"scale"` | Kernel coefficient; `"scale"`, `"auto"`, or a float |
+| `coef0` | `0.0` | Independent term — `"poly"` and `"sigmoid"` |
+| `tol` | `0.001` | Stopping tolerance |
+| `C` | `1.0` | Regularization strength; lower means stronger |
+| `shrinking` | `true` | Use the shrinking heuristic |
+| `cache_size` | `200` | Kernel cache in MB |
+| `verbose` | `true` | Print progress |
+| `max_iter` | `-1` | Iteration limit; `-1` means no limit |
+
+!!! note "SVM cost"
+    Kernel SVMs scale poorly beyond roughly 10,000 samples, and the datasets here
+    run to millions of rows. No SVM results appear in the
+    [scientific assessment](../science/overview.md) for that reason. Raising
+    `cache_size` helps somewhat; a `"linear"` kernel is far cheaper than `"rbf"`.
 
 ### `features_labels`
 

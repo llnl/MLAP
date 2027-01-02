@@ -1,0 +1,12 @@
+# Environment for the tests. Python must be 3.10, as the installation page says.
+# Exact versions, so that a failing test means a change in the code and not in a package.
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+xarray==2025.6.1
+netCDF4==1.7.4
+matplotlib==3.10.8
+plotly==6.9.0
+kaleido==1.2.0
+psutil==7.2.1
+pytest==9.0.2
