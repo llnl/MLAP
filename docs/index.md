@@ -169,6 +169,8 @@ Jha, P. K. (2024). *Machine Learning Automation Pipeline* [Computer software].
 }
 ```
 
+`CITATION.cff` in the repository holds the same details for reference managers.
+
 !!! note "Two documentation URLs"
     **`software.llnl.gov/MLAP`** is the canonical home. LLNL serves its GitHub
     Pages under that domain, so `llnl.github.io/MLAP` redirects there. It is

@@ -22,14 +22,15 @@ at the development mirror, which is built from the same sources:
 # Results archive
 
 The simulation output behind the documentation — 27 evaluation collections, 757
-metric CSVs, the Step 1 input configurations, and `WildfireDataDefn.xlsx`, the
+CSV files, the Step 1 input configurations, and `WildfireDataDefn.xlsx`, the
 experiment registry recording which features every run used:
 
 **https://drive.google.com/drive/folders/1Mi1s9He0AsPTgG9OjPES-twJyBbZREdV**
 
 See [Results archive](https://pkjha-aero.github.io/Wildfire_ML/science/overview/#results-archive)
-for its layout and how to trace any documented number back to the run that
-produced it.
+for its layout, how to trace any documented number back to the run that
+produced it, and how to check a copy against the
+[checksums](docs/assets/results-archive.sha256) of its 8,591 files.
 
 The pipeline has five stages, each driven by a JSON input file:
 
@@ -58,6 +59,7 @@ mkdocs serve
 
 The DOI is registered with the Department of Energy's Office of Scientific and
 Technical Information, as [OSTI record 157408](https://www.osti.gov/biblio/code-157408).
+[CITATION.cff](CITATION.cff) holds the same details for reference managers.
 
 # Sponsorship
 This work was performed under the auspices of the U.S. Department of Energy by Lawrence Livermore National Laboratory under Contract `DE-AC52-07NA27344` and was supported by the LLNL-LDRD Program under Project No. `22-SI-008.`

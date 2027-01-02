@@ -34,6 +34,9 @@ specific problem, and the review is direct evidence that they solve it.
     **Corrected in December 2026.** The explanation given for the `cols_feature`
     values of datasets 39–42 was wrong and has been replaced. No rating changed.
 
+    **Corrected in January 2027.** Two counts of Step 4 files: 2,216 outputs, not
+    2,217, and 730 CSV files with metrics, not 757. No rating changed.
+
     **What has changed since.** Everything added between the release and the
     assessment was documentation and presentation — the site you are reading,
     its styling and navigation. No scoring here reflects a change to the
@@ -103,8 +106,8 @@ no record of what was run, and no explanation of the naming conventions.
 | Artifact | Count |
 |---|---|
 | Step 3 training outputs | 6,045 |
-| Step 4 evaluation outputs | 2,217 across 27 collections |
-| Step 4 metric CSVs | 757 |
+| Step 4 evaluation outputs | 2,216 across 27 collections |
+| Step 4 CSV files | 757: 730 with metrics, 27 that describe the datasets |
 | Archived input configurations | 20 |
 
 The [experiment registry](science/overview.md#results-archive) was **not**

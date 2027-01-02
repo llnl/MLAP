@@ -5,6 +5,7 @@
 ```text
 MachineLearningAutomationPipleline/   The pipeline — Step1..Step5, SimulationScripts
 Others/                               Archived and miscellaneous code, not part of the pipeline
+tests/                                Tests of Steps 1 to 4 on made-up data
 docs/                                 This documentation
 mkdocs.yml                            Documentation configuration
 ```

@@ -37,9 +37,23 @@ published alongside the code.
 | `InputJson/Extract/` | Step 1 configurations for the archived datasets |
 | `Output/Step2_PrepData/` | Label distributions from data preparation |
 | `Output/Step3_Train/` | Scatter plots and the full metric CSV for each trained model. Two groups are missing: all models on datasets 94–96, and the MLP models on datasets 79–81. Their numbers are in `Output/Step4_Eval/` |
-| `Output/Step4_Eval/` | 27 evaluation collections — heatmaps, bar plots and **757 metric CSVs**. Every number on these pages comes from here |
+| `Output/Step4_Eval/` | 27 evaluation collections — heatmaps, bar plots and **757 CSV files**, 730 with metrics and 27 that describe the datasets. Every number on these pages comes from here |
 | `Output/Step5_Analyze/` | Fuel maps for California and sub-regions |
 | `Trends/` | Fuel moisture trend plots, 2015–2099 |
+
+### Check your copy
+
+[results-archive.sha256](../assets/results-archive.sha256) lists the SHA-256
+checksums of all 8,591 files. Save it in your copy of the `Wildfire_Results`
+folder and run this there:
+
+```bash
+sha256sum --check --quiet results-archive.sha256
+```
+
+On macOS, use `shasum -a 256` in place of `sha256sum`. On Windows, use Git Bash.
+Nothing is printed if every file is there and unchanged. Otherwise the command
+names each file that is missing or different.
 
 ### How to find the run behind a number
 
