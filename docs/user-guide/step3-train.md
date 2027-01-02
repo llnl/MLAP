@@ -87,7 +87,7 @@ be run without writing a config from scratch:
 | `json_train_model_Linear.json` | `Linear` | 4 | empty — scikit-learn defaults |
 | `json_train_model_RF.json` | `RF` | 3 | empty — scikit-learn defaults |
 | `json_train_model_GB.json` | `GB` | 5 | empty — scikit-learn defaults |
-| `json_train_model_MLP.json` | `MLP` | 1 | 22 parameters set explicitly |
+| `json_train_model_MLP.json` | `MLP` | 1 | 23 parameters set explicitly |
 | `json_train_model_SVM.json` | `SVM` | 2 | 10 parameters set explicitly |
 
 All five use `scaler_type` `Standard`, a `test_data_frac` of 0.2 and the same

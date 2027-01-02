@@ -18,10 +18,10 @@ If you are looking for an algorithm, it is almost certainly in a helper.
 
 | Helper | Lines | Functions | Responsibilities |
 |---|---|---|---|
-| `Step1_ExtractData/Extract_DFM_Data_Helper.py` | 1,434 | 30 | Sampling times and grid points, reading NetCDF, assembling history, building the DataFrame |
-| `Step3_TrainModel/TrainModel_Helper.py` | 672 | 21 | Scaler and model construction, fitting, metrics, scatter and confusion plots |
-| `Step2_PrepareData/Prepare_TrainTest_Data_Helper.py` | 345 | 15 | Pruning, derived features, binary and multi-class label construction |
-| `Step5_Analyze/Analyze_Helper.py` | 180 | 8 | Timestamp parsing, region handling, reading HRRR and RRM sources |
+| `Step1_ExtractData/Extract_DFM_Data_Helper.py` | 1,431 | 30 | Sampling times and grid points, reading NetCDF, assembling history, building the DataFrame |
+| `Step3_TrainModel/TrainModel_Helper.py` | 670 | 21 | Scaler and model construction, fitting, metrics, scatter and confusion plots |
+| `Step2_PrepareData/Prepare_TrainTest_Data_Helper.py` | 344 | 15 | Pruning, derived features, binary and multi-class label construction |
+| `Step5_Analyze/Analyze_Helper.py` | 178 | 8 | Timestamp parsing, region handling, reading HRRR and RRM sources |
 
 `Extract_DFM_Data_Helper.py` is the largest file in the repository and carries
 the sampling logic — `downsample_data_files`, `remove_data_around_fire`,
@@ -37,7 +37,8 @@ the sampling logic — `downsample_data_files`, `remove_data_around_fire`,
 ## Working with the scripts
 
 Each pipeline step is a `.py` file. Edit it directly and commit it — it is what
-the batch scripts submit and what every result in the archive was produced by.
+the batch scripts submit. Most results in the archive come from earlier versions of
+these files, before the release of `v1.0`.
 
 Each step reads its JSON input paths from `sys.argv`, which is how
 `submit_multiple_runs.py` invokes it. A commented block of absolute paths sits

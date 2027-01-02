@@ -76,8 +76,8 @@ MachineLearningAutomationPipleline/Step1_ExtractData/Extract_DFM_Data.py
 
 ## Running a step
 
-Every step takes its JSON input file(s) as command-line arguments. Each step
-needs the configuration of all preceding steps, so the argument list grows:
+Every step takes its JSON input file(s) as command-line arguments. Steps 2 and 3
+also need the configuration of the steps before them, so the argument list grows:
 
 ```bash
 # Step 1 — extract
@@ -89,6 +89,9 @@ python Prepare_TrainTest_Data.py json_extract_data.json json_prep_data_label.jso
 # Step 3 — train
 python TrainModel.py json_extract_data.json json_prep_data_label.json json_train_model_RF.json
 ```
+
+[Step 4](step4-evaluate.md) takes only its own file.
+[Step 5](step5-analyze.md) takes the files of Steps 1 to 3 and its own.
 
 For running many cases on a cluster, see [Running on HPC](running-on-hpc.md).
 
