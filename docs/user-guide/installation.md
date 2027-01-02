@@ -131,3 +131,24 @@ example:
 These point at LLNL filesystems. **Change them to your own locations before
 running anything.** See the [JSON Reference](json-reference.md) for every path
 parameter.
+
+## Trying it without the raw data
+
+The raw hourly files are not part of this repository or of the
+[results archive](../science/overview.md#results-archive). To see Steps 1 to 4 at
+work without them, use the made-up data of the tests. With Python 3.10, from the main
+folder of the repository:
+
+```bash
+pip install -r tests/requirements.txt
+cd tests
+pytest --ignore=test_archive.py
+```
+
+This writes 42 days of invented hourly weather and fuel moisture, runs the four steps
+on them and checks the results, in about a minute. It needs about 1.5 GB of free
+memory, but no `orca`. Afterwards, `tests/output/` holds the made-up files, the JSON
+inputs, the datasets, the trained models and the evaluation tables, so you can see
+what each step reads and writes.
+[`tests/README.md`](https://github.com/LLNL/MLAP/blob/development/tests/README.md)
+has the details.
