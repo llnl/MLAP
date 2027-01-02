@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use MLAP, please cite it as follows."
+type: software
+title: "Machine Learning Automation Pipeline"
+abstract: >-
+  Machine Learning Automation Pipeline (MLAP) is a package to perform machine
+  learning analysis step by step, from data extraction to analysis and
+  prediction. Each case is described by a JSON file, many cases can be launched
+  with a single command, and their results are compared by an automated process.
+authors:
+  - family-names: "Jha"
+    given-names: "Pankaj K."
+    affiliation: "Lawrence Livermore National Laboratory"
+version: "1.0"
+date-released: "2024-09-18"
+doi: "10.11578/dc.20250630.1"
+identifiers:
+  - type: other
+    value: "LLNL-CODE-2001016"
+    description: "LLNL release number"
+  - type: url
+    value: "https://www.osti.gov/biblio/code-157408"
+    description: "Record at the DOE Office of Scientific and Technical Information"
+license: MIT
+repository-code: "https://github.com/LLNL/MLAP"
+keywords:
+  - machine learning
+  - automation
+  - parameter studies
+  - fuel moisture
+  - wildfire
