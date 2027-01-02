@@ -35,7 +35,8 @@ was trained with and without it.
 
 Elevation gives a small but **remarkably consistent** benefit — almost exactly
 +0.007 in R² regardless of dataset size. The stability of that number across four
-independent datasets is itself evidence the effect is real rather than noise.
+datasets is itself evidence the effect is real rather than noise. They may share
+reference times, though: the archive lists the sampled hours of only one of them.
 
 ![Effect of elevation](../assets/fig-sci-elevation.png)
 
@@ -127,19 +128,22 @@ each added to a base set of `HGT, UMag10, PREC, SW`. The leftmost column is the
 `T2, RH` baseline, brightest on every row.
 ///
 
-Three findings, all consistent across the four datasets:
+Three findings:
 
 **VPD does not replace temperature and humidity.** Substituting `VPD` for both
-costs 0.0163 on dataset 42 (0.9005 → 0.8842). The combination of `T2` and `RH`
-outperforms every alternative tested.
+costs 0.016 to 0.019, for example 0.0163 on dataset 42 (0.9005 → 0.8842). The
+combination of `T2` and `RH` outperforms every alternative tested, on all four
+datasets.
 
-**VPD alone is no better than either input alone.** `VPD` (0.8842), `RH`
-(0.8843) and `T2` (0.8840) are within 0.0003 of each other on dataset 42 — an
-effective three-way tie. Whatever VPD gains by combining the two variables, it
-loses by discarding their independent information.
+**VPD alone is no better than `RH` alone.** It scores 0.0001 to 0.0020 lower on all
+four datasets. Whatever VPD gains by combining the two variables, it loses by
+discarding their independent information. `T2` alone is the weakest of the three,
+but catches up as grid points are added: it is 0.0119 below `RH` on dataset 39 and
+only 0.0003 below it on dataset 42.
 
-**The best substitution keeps temperature.** `T2, VPD` (0.8953) recovers most of
-the baseline and clearly beats `RH, VPD` (0.8905), suggesting the residual signal
+**The best substitution keeps temperature.** `T2, VPD` (0.8953 on dataset 42)
+recovers most of the baseline and beats `RH, VPD` (0.8905) on all four datasets,
+suggesting the residual signal
 in `T2` that VPD does not capture is more valuable than the equivalent in `RH`.
 
 ### Is the substitution worth it?

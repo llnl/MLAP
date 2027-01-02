@@ -118,6 +118,6 @@ model = RandomForestRegressor()
 
 `n_jobs` is left unset, so scikit-learn builds the forest on a **single core**.
 Random Forest training parallelizes across trees almost perfectly, and the
-[estimator-count study](../science/ml-parameters.md) runs up to several hundred
-trees, so `n_jobs=-1` is the cheapest speed-up available anywhere in the
-pipeline. It changes no result — only how long it takes to get one.
+[estimator-count study](../science/ml-parameters.md#effect-of-the-number-of-estimators)
+uses up to 150 trees, so `n_jobs=-1` is a cheap speed-up. It changes no result —
+only how long it takes to get one.

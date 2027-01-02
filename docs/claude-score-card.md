@@ -35,7 +35,10 @@ specific problem, and the review is direct evidence that they solve it.
     values of datasets 39–42 was wrong and has been replaced. No rating changed.
 
     **Corrected in January 2027.** Two counts of Step 4 files: 2,216 outputs, not
-    2,217, and 730 CSV files with metrics, not 757. No rating changed.
+    2,217, and 730 CSV files with metrics, not 757. Two collections that agree on
+    dataset 41 are no longer called a cross-check, because both read the same metrics
+    file. `bootstrap` has the largest effect of the Random Forest settings, not of
+    all hyperparameters. No rating changed.
 
     **What has changed since.** Everything added between the release and the
     assessment was documentation and presentation — the site you are reading,
@@ -126,13 +129,13 @@ It did. Five results are worth recording.
   dataset, label and model that produced it without consulting any external
   index.
 
-- **Independent collections cross-validated.** Dataset 41 appears in two
+- **Different collections lead to the same run.** Dataset 41 appears in two
   different evaluation collections — `eval_002` (temporal sampling) and
   `eval_003` (spatial sampling) — assembled for different purposes. Both report
-  R² = 0.8906 on the best 95% of test data. That agreement was not designed in:
-  it emerges because the nomenclature makes the same dataset genuinely the same
-  dataset across collections, and it is what established that the metric CSVs
-  could be trusted.
+  R² = 0.8906 on the best 95% of test data, because both read the metrics file of
+  the same trained model. The nomenclature makes the same dataset genuinely the same
+  dataset across collections. This shows that the naming is consistent. It is not an
+  independent check of the number.
 
 - **An apparent confound was resolvable.** The `data_defn.csv` files record 32
   feature columns for datasets 39 and 40, but 40 for datasets 41 and 42, which
@@ -168,8 +171,8 @@ It did. Five results are worth recording.
   eight MLP studies, and two feature-selection studies. All fourteen were
   reconstructed from the CSVs alone and are documented in the
   [Science with MLAP](science/overview.md) section. Among them was the largest
-  single hyperparameter effect in the entire assessment — disabling Random
-  Forest `bootstrap` costs 9–12 percentage points of R².
+  effect of any Random Forest setting — disabling `bootstrap` costs 9–12
+  percentage points of R².
 
 ## Why it works
 

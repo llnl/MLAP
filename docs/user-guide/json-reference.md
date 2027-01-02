@@ -3,8 +3,7 @@
 Every parameter across all five steps, in one page. Use your browser's find, or
 the search box above.
 
-Parameters are documented as the **code reads them**. Where the published papers
-differ, the code is authoritative and the difference is noted.
+Parameters are documented as the **code reads them**.
 
 ---
 
@@ -38,7 +37,7 @@ count is \(n_{history} \times n_{QoIs} + 1\) (the \(+1\) being elevation).
 |---|---|---|---|
 | `sample_first` | string | `"time"` | Draws times first, then grid points for each. `"space"` is accepted but not implemented, and saves no dataset |
 | `time` | string | `"random"`, `"uniform"` | Temporal sampling strategy |
-| `space` | string | `"random"`, `"uniform"` | Spatial sampling strategy |
+| `space` | string | `"random"` | Spatial sampling strategy. Grid points are drawn at random |
 
 ### `nevada_data`
 
@@ -65,9 +64,9 @@ Removes the Nevada portion of the domain, since the study focuses on California.
     because the list holds quantities of interest — features are those
     quantities multiplied by the number of history times.
 
-    All archived example configurations under
-    `Wildfire_Scratch/InputJson/Extract/` still use the old key and **will not
-    run against current code** without updating it.
+    All archived configurations in `InputJson/Extract/` of the
+    [results archive](../science/overview.md#results-archive) still use the old key
+    and **will not run against current code** without updating it.
 
 Available quantities:
 
@@ -175,8 +174,8 @@ Variable-to-range pairs limiting which rows are kept:
 "prune_data": { "FM_10hr": [0.00001, 0.3] }
 ```
 
-Several variables may be pruned at once. This removes rows from training, and is
-unrelated to the `test_p95` / `test_p90` metrics.
+Several variables may be pruned at once. This removes rows before the split into
+training and test data, and is unrelated to the `test_p95` / `test_p90` metrics.
 
 ### `qoi_to_plot`
 
@@ -214,11 +213,7 @@ unrelated to the `test_p95` / `test_p90` metrics.
 | `model_name` | string | `"Linear"`, `"SVM"`, `"RF"`, `"MLP"`, or `"GB"` |
 | `params` | object | Hyperparameters passed to the scikit-learn constructor. `{}` uses defaults |
 
-!!! warning "Paper lists only three scalers"
-    EMS Table 6 states four scaling options are available but lists only
-    `MinMax`, `MaxAbs` and `Robust`. The fourth is `Standard`
-    (`StandardScaler`), which is what the repository's Random Forest
-    configuration uses. An unrecognized value raises a `ValueError`.
+An unrecognized `scaler_type` raises a `ValueError`.
 
 Model mapping:
 

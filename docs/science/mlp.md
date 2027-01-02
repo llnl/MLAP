@@ -54,7 +54,8 @@ Each study varies one parameter from that baseline.
 
 ## MLP against Random Forest
 
-On identical data, with both models at their defaults:
+On identical data, with scikit-learn's defaults for Random Forest and the baseline
+above for the MLP:
 
 | Model | R² (test p95), dataset 81 |
 |---|---|
@@ -68,9 +69,17 @@ examines it. The network underfits, but the reason has not been found.
 
 !!! warning "Reading the plots below"
     The bar charts use an automatically scaled y-axis that does not start at
-    zero. Apart from the `solver` plot, all of them span under 0.02 in R², so
+    zero. Apart from the `solver` plot, all of them span less than 0.03 in R², so
     visually large differences are numerically small. Read the tables for
     magnitude.
+
+!!! note "How much equal runs differ"
+    The choice of test rows and the start of each training are random, so equal runs
+    do not give equal scores. Three of the runs below are the same training by
+    accident, because `adam` does not use the
+    [`learning_rate`](#effect-of-learning_rate) setting. They differ by 0.010, 0.005
+    and 0.005 in R² on datasets 79, 80 and 81. Treat differences of that size as
+    noise.
 
 ## Effect of `solver`
 
@@ -85,26 +94,30 @@ examines it. The network underfits, but the reason has not been found.
 ![Effect of solver choice](../assets/fig-sci-mlp-solver.png)
 
 /// caption
-R² on the best 95% of test data for three solvers. `lbfgs` degrades as the
-dataset grows — the only reversed trend in the assessment.
+R² on the best 95% of test data for three solvers. `lbfgs` scores lower on the
+larger datasets, where the other two score higher.
 ///
 
 `adam` is decisively best, and the failure of `lbfgs` is the striking result: it
-gets **worse as the dataset grows**, collapsing from 0.64 to 0.34.
+falls from 0.64 to 0.34 as the dataset grows.
 
-That direction is the opposite of every other trend in this assessment, and it is
-the expected signature of a full-batch optimizer that has not converged. `lbfgs`
-processes the entire dataset per iteration, so with `max_iter` fixed at 500 it
-falls progressively further from convergence as rows are added. It is unsuited to
-datasets of this size.
+This page used to explain that by too few iterations. A small test on public data in
+January 2027 points to the stopping rule instead. scikit-learn hands `tol` to `lbfgs`
+as the size of the gradient at which it stops. With `tol` at 1e-3 and labels near
+0.1, the gradients are that small almost from the start. The test trained the
+`[15, 15]` baseline with `lbfgs` on the same data as the
+[test on unseen periods](data-sampling.md#a-test-on-unseen-periods):
 
-!!! note
-    This result warrants re-investigation. The pattern above is consistent with a
-    convergence failure rather than a property of the solver itself — a rerun
-    with a much larger `max_iter`, or with convergence warnings captured, would
-    settle it.
+| `tol` | Training rows | Iterations | R² |
+|---|---|---|---|
+| 1e-3, as in this study | 23,000 to 116,000, 15 runs | 12 to 30 | 0.48 to 0.71 |
+| 1e-6 | 23,000 and 58,000, 3 runs | 377 to 392 | 0.78 to 0.80 |
 
-**Use `adam`.**
+So a larger `max_iter` would probably not have helped. Equal runs that stop this early
+also differ by up to 0.22 in R², so the fall with dataset size may be chance, with one
+run for each dataset.
+
+**Use `adam`**, or give `lbfgs` a much smaller `tol`.
 
 ## Effect of hidden layer sizes
 
@@ -129,7 +142,7 @@ deep.
 ///
 
 Larger networks do better, with `[25, 25, 25]` best on all three datasets. But
-the whole range spans only about 0.018 in R², and even the best MLP configuration
+the whole range spans only about 0.02 in R², and even the best MLP configuration
 (0.8027) remains far below an untuned Random Forest (0.8960).
 
 The trend has not flattened at three layers of 25, so wider or deeper networks
@@ -153,8 +166,9 @@ R² on the best 95% of test data for three activation functions.
 ///
 
 **No reliable winner.** `tanh` leads on dataset 79, `relu` on 81, and `logistic`
-on neither — the ordering changes with the dataset. The spread is comparable to
-run-to-run noise, so this choice does not matter at this network size.
+on neither — the ordering changes with the dataset. The spread, 0.006 to 0.015, is
+not much larger than that of equal runs, so this choice hardly matters at this
+network size.
 
 ## Effect of `alpha`
 
@@ -172,8 +186,8 @@ run-to-run noise, so this choice does not matter at this network size.
 R² on the best 95% of test data for three L2 penalty strengths.
 ///
 
-**No effect.** The ordering reverses between datasets 79 and 81, and the whole
-spread is under 0.008. Regularization strength is not a lever here — which is
+**No effect.** The ordering reverses between datasets 79 and 81, and the spread is
+0.011 or less on each dataset. Regularization strength is not a lever here — which is
 unsurprising given the network is not overfitting in the first place (see
 [below](#why-the-mlp-underperforms-random-forest)).
 
@@ -193,9 +207,11 @@ unsurprising given the network is not overfitting in the first place (see
 R² on the best 95% of test data for three learning-rate schedules.
 ///
 
-**No effect.** All three schedules land within 0.005 of each other, with no
-consistent ordering. Note that `adam` adapts its own step sizes, so the
-`learning_rate` schedule has limited influence with this solver.
+**No effect, because `adam` does not use this setting.** scikit-learn applies
+`learning_rate` only with the solver `sgd`. The three runs on each dataset are
+therefore the same training with different random choices. They differ by 0.010, 0.005
+and 0.005, which shows how much equal runs scatter. To study the schedule itself, it
+has to be varied together with `solver` set to `sgd`.
 
 ## Effect of `learning_rate_init`
 
@@ -214,13 +230,16 @@ consistent ordering. Note that `adam` adapts its own step sizes, so the
 R² on the best 95% of test data for four initial learning rates.
 ///
 
-**The one parameter with a partly consistent signal.** The two larger values
-(5e-4, 1e-3) beat the two smaller ones on all three datasets. The effect is
-small — about 0.01 — but its direction holds, which is more than the other
-parameters manage.
+**The one parameter with a partly consistent signal.** 5e-4 beats the two smaller
+values on all three datasets. The baseline, 1e-3, beats them on datasets 80 and 81
+but is the lowest of the four on dataset 79.
 
-Smaller initial steps making things *worse* is itself informative: it points to
-training that halts before convergence rather than one that overshoots.
+That single run was probably an unlucky one. The baseline was in effect trained six
+times, counting the runs that differ only in the schedule or in an
+[iteration limit](#effect-of-max_iter) that was probably never reached. It averages
+0.7834, 0.7885 and 0.7888 on the three datasets. The two smaller values are below these
+averages everywhere, by 0.002 to 0.009. So smaller first steps seem slightly worse,
+which fits a training that stops early rather than one that overshoots.
 
 ## Effect of `max_iter`
 
@@ -261,18 +280,18 @@ tolerance long before the cap. See
 R² on the best 95% of test data with per-epoch shuffling on and off.
 ///
 
-**No effect.** The difference is under 0.011 and changes sign between datasets.
+**No effect.** The difference is 0.011 or less and changes sign between datasets.
 
 ## Summary of the eight studies
 
 | # | Parameter | Values tested | Best (dataset 81) | Spread | Consistent across datasets? |
 |---|---|---|---|---|---|
-| 1 | `solver` | `adam`, `sgd`, `lbfgs` | `adam` — 0.7918 | **0.456** | **Yes — decisive** |
+| 1 | `solver` | `adam`, `sgd`, `lbfgs` | `adam` — 0.7918 | **0.455** | **Yes — decisive** |
 | 2 | `hidden_layer_sizes` | 8 architectures | `[25, 25, 25]` — 0.8027 | 0.018 | **Yes** |
 | 3 | `learning_rate_init` | 1e-4 … 1e-3 | 5e-4 — 0.7929 | 0.013 | Partly |
 | 4 | `activation` | `relu`, `logistic`, `tanh` | `relu` — 0.7918 | 0.015 | No |
-| 5 | `alpha` | 5e-5, 1e-4, 2e-4 | 1e-4 — 0.7918 | 0.008 | No |
-| 6 | `learning_rate` | constant, invscaling, adaptive | constant — 0.7918 | 0.005 | No |
+| 5 | `alpha` | 5e-5, 1e-4, 2e-4 | 1e-4 — 0.7918 | 0.007 | No |
+| 6 | `learning_rate` | constant, invscaling, adaptive | constant — 0.7918 | 0.005 | No, `adam` does not use it |
 | 7 | `max_iter` | 50, 100, 200, 500 | 500 — 0.7918 | 0.005 | No |
 | 8 | `shuffle` | `true`, `false` | `true` — 0.7918 | 0.004 | No |
 
@@ -369,7 +388,8 @@ The MLP is not yet a fair comparison. In rough order of expected value:
 | Repeat all eight studies afterwards | Their conclusions depend on whatever is holding the network back, so revisit them once that is known. |
 | Extend the architecture search | `[25, 25, 25]` was the best and largest tested, and the trend had not flattened. On the public data, a `[256, 256, 128]` network raised R² from 0.82 to 0.86. |
 | Vary `scaler_type` jointly with MLP parameters | Scaling is irrelevant for Random Forest but not for an MLP, and the interaction is currently unmeasured. |
-| Revisit `lbfgs` with an adequate `max_iter` | Its collapse as data grows is consistent with non-convergence rather than unsuitability. Either confirm or rule that out. |
+| Revisit `lbfgs` with a smaller `tol` | At 1e-3 it stops after a few dozen iterations. On the public data, 1e-6 raised R² from between 0.48 and 0.71 to between 0.78 and 0.80. |
+| Repeat each run several times | Most effects measured here are no larger than the difference between [equal runs](#effect-of-learning_rate). |
 
 Until at least the first of these is done, the honest summary is that **Random
 Forest outperforms the MLP as configured**, not that it outperforms MLPs on this

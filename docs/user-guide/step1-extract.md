@@ -137,9 +137,9 @@ feature count from 46 up to 61.
 !!! note "Dataset numbering is a convention, not a registry"
     These identifiers are simply the `data_set_count` values used for those runs.
     Numbers are assigned as studies are created and are not contiguous — the
-    [Science with MLAP](../science/overview.md) section draws on datasets 39, 45, 46, 49,
-    53, 63–66 and 79–81 as well. Dataset 41 appears both here and there, with the
-    same definition of 2,000 reference times by 3,000 grid points.
+    [Science with MLAP](../science/overview.md) section draws on datasets 39, 40, 45, 46,
+    49, 53, 63–66, 79–81 and 94–96 as well. Datasets 41 and 42 appear both here and
+    there, with the same definitions.
 
 ## Time and memory
 
