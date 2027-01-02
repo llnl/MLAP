@@ -22,7 +22,7 @@ at the development mirror, which is built from the same sources:
 # Results archive
 
 The simulation output behind the documentation — 27 evaluation collections, 757
-metric CSVs, the Step 1 input configurations, and `WildfireDataDefn.xlsx`, the
+CSV files, the Step 1 input configurations, and `WildfireDataDefn.xlsx`, the
 experiment registry recording which features every run used:
 
 **https://drive.google.com/drive/folders/1Mi1s9He0AsPTgG9OjPES-twJyBbZREdV**
