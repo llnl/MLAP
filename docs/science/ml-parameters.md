@@ -27,9 +27,10 @@ does not reproduce across all three is not a real effect.
 
 !!! warning "Reading the plots below"
     The bar charts in this section are generated with an automatically scaled
-    y-axis that does **not** start at zero, so small differences look large. All
-    four span a range of roughly 0.03 in R². Read the tables for magnitude and
-    the plots for ordering and consistency across datasets.
+    y-axis that does **not** start at zero, so small differences look large. The
+    first three span less than 0.03 in R², the `bootstrap` chart 0.14. Read the
+    tables for magnitude and the plots for ordering and consistency across
+    datasets.
 
 ## Effect of data scaling
 
@@ -48,7 +49,7 @@ does not reproduce across all three is not a real effect.
 R² on the best 95% of test data for four scalers across datasets 79, 80 and 81.
 ///
 
-Scaling makes **no meaningful difference** — the spread is under 0.001 on every
+Scaling makes **no meaningful difference** — the spread is 0.0011 or less on every
 dataset, far below the difference between datasets.
 
 This is expected. Random Forest splits on feature *ordering*, not magnitude, so
@@ -76,8 +77,9 @@ bars are almost indistinguishable; nearly all the visible variation is between
 datasets.
 ///
 
-Accuracy rises slightly from 50 to 100 trees, then **plateaus completely**. Going
-from 100 to 150 changes R² by at most 0.0001 while costing 50% more training time.
+Accuracy rises slightly from 50 to 100 trees, then **levels off**. Going from 100
+to 150 changes R² by 0.0005 or less, up on one dataset and down on another, while
+costing 50% more training time.
 
 The scikit-learn default of 100 is a good choice here. There is no benefit to
 tuning this upward.
@@ -99,13 +101,13 @@ R² on the best 95% of test data for `1.0`, `sqrt` and `log2`. The ordering is
 the same on all three datasets.
 ///
 
-Using **all** features at each split is consistently best, by about 0.008–0.009
-over `sqrt` and slightly more over `log2`. The ordering holds on all three
+Using **all** features at each split is consistently best, by 0.005 to 0.008 over
+`sqrt` and by 0.006 to 0.009 over `log2`. The ordering holds on all three
 datasets, and the margin grows with dataset size.
 
 This is worth noting because `sqrt` is the scikit-learn default for
 *classification* — applying that habit to this regression problem would cost
-close to a percentage point.
+0.5 to 0.8 percentage points.
 
 ## Effect of `bootstrap`
 
@@ -123,8 +125,9 @@ R² on the best 95% of test data with bootstrap sampling enabled and disabled.
 This is the only Random Forest setting whose effect is visible at a glance.
 ///
 
-This is the **single largest hyperparameter effect in the entire assessment**.
-Disabling bootstrap costs 9–12 percentage points of R².
+This is the **largest effect of any Random Forest setting**. Disabling bootstrap
+costs 9–12 percentage points of R². Only the MLP's
+[`solver`](mlp.md#effect-of-solver) makes a larger difference.
 
 With `bootstrap=False` every tree is fitted on the identical full dataset. The
 trees become highly correlated, and averaging correlated predictors recovers
@@ -138,7 +141,7 @@ sampling is what makes the ensemble an ensemble.
 | Parameter | Recommendation | Cost of getting it wrong |
 |---|---|---|
 | `bootstrap` | `True` | Severe — up to 12 points of R² |
-| `max_features` | `1.0` | Moderate — about 1 point |
+| `max_features` | `1.0` | Moderate — 0.5 to 0.9 points |
 | `n_estimators` | 100 | Negligible above 100 |
 | `scaler_type` | Any | None |
 

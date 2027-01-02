@@ -7,12 +7,12 @@ history parameters, ML hyperparameters, and the choice of physical quantities.
 ## How to read these results
 
 Every number here comes from the metric CSVs written by
-[Step 4](../user-guide/step4-evaluate.md), apart from two small tests on public
+[Step 4](../user-guide/step4-evaluate.md), apart from three small tests on public
 data that are marked as such. Unless stated otherwise:
 
-- The metric is **R² on the best 95% of test data** (`r2_score`, `test_p95`),
-  which suppresses the handful of outliers that would otherwise dominate the
-  aggregate.
+- The metric is **R² on the best 95% of test data** (`r2_score`, `test_p95`). It
+  leaves out the 5% of test rows with the largest errors, so it is higher than R²
+  on all test rows: 0.9005 against 0.8350 on dataset 42, for example.
 - The model is **Random Forest with scikit-learn defaults**.
 - The label is 10-hour fuel moisture, treated as a **regression** problem.
 - Datasets use \(t_{max\_history} = 32\) h and \(t_{history} = 4\) h unless the
@@ -92,9 +92,11 @@ at once, superseded by the focused collections above and not cited.
 
 !!! info "Basis for these results"
     Everything here is derived from the results archive and the source code,
-    apart from the two small tests on public data in
-    [Data Sampling](data-sampling.md#a-test-on-unseen-periods) and
-    [Multi-layer Perceptron](mlp.md#why-the-mlp-underperforms-random-forest).
+    apart from three small tests on public data: one in
+    [Data Sampling](data-sampling.md#a-test-on-unseen-periods) and two in
+    [Multi-layer Perceptron](mlp.md), on the
+    [solver `lbfgs`](mlp.md#effect-of-solver) and on the
+    [stopping rule](mlp.md#does-the-stopping-rule-explain-it).
     Draft papers covering this work are in progress and unpublished; nothing on
     these pages depends on them, and no claim here should be read as a published
     finding.
@@ -138,8 +140,9 @@ unestablished rather than as a finding.
 
 ## Potential future studies
 
-Each of the following is a natural extension of the results above, and the
-pipeline already supports all five — they need runs, not new code.
+Each of the following is a natural extension of the results above. Two need a
+little new code first: terrain ruggedness is a new derived feature in Step 2, and
+training on chosen months or years needs a setting in Step 1 that selects them.
 
 | Study | Question it would answer |
 |---|---|
@@ -149,7 +152,7 @@ pipeline already supports all five — they need runs, not new code.
 | Cross-application across time | How well does a model trained on one period predict another? This is the central question for applying MLAP to climate projections. |
 | Cross-application across space | Does a California-trained model transfer to other regions, and how far does it degrade? |
 
-The mechanisms are already in place:
+For the rest, the mechanisms are already in place:
 [`clip_data_train_test`](../user-guide/json-reference.md#clip_data_train_test)
 restricts the spatial domain,
 [`qois_for_training`](../user-guide/step3-train.md#choosing-features-for-training)
